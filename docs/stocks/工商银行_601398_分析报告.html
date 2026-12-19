@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工商银行(601398) 财务分析报告</title>
+<style>
+  @page { margin: 2cm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a; line-height: 1.8; padding: 0;
+    background: #f5f5f5;
+  }
+  .report-wrap { max-width: 800px; margin: 0 auto; background: #fff; }
+  h1 { font-size: 24px; text-align: center; margin-bottom: 4px; padding-top: 30px; color: #1a1a1a; }
+  .subtitle { text-align: center; color: #666; font-size: 13px; margin-bottom: 6px; }
+  .meta { text-align: center; color: #999; font-size: 12px; margin-bottom: 20px; }
+  .tab-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; background: #fff; border-bottom: 2px solid #ddd;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .tab-btn {
+    flex: 0 0 auto; padding: 10px 16px; font-size: 13px; cursor: pointer;
+    border: none; background: #f5f5f5; color: #666;
+    border-right: 1px solid #ddd; transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e8e8e8; }
+  .tab-btn.active { background: #fff; color: #1a1a1a; font-weight: bold; border-bottom: 2px solid #1a1a1a; margin-bottom: -2px; }
+  .tab-btn.disabled { color: #ccc; cursor: not-allowed; background: #fafafa; }
+  .tab-content { display: none; padding: 0; }
+  .tab-content.active { display: block; }
+  .tab-inner { padding: 0 12px; }
+  h2 {
+    font-size: 18px; margin: 28px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid #1a1a1a; color: #1a1a1a;
+  }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: #333; }
+  .bad { color: #c0392b; }
+  .good { color: #27ae60; }
+  .neutral { color: #f39c12; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13px; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: center; }
+  th { background: #f5f5f5; font-weight: 600; color: #333; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .summary-box { background: #f8f4e8; border-left: 4px solid #e67e22; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .danger-box { background: #fde8e8; border-left: 4px solid #c0392b; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .highlight-box { background: #e8f4f8; border-left: 4px solid #2980b9; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .verdict { text-align: center; font-size: 20px; font-weight: bold; padding: 20px; margin: 20px 0; border-radius: 8px; }
+  .verdict-ok { background: #f0f8f0; color: #27ae60; border: 2px solid #27ae60; }
+  .verdict-caution { background: #fef8e8; color: #e67e22; border: 2px solid #e67e22; }
+  .verdict-bad { background: #fde8e8; color: #c0392b; border: 2px solid #c0392b; }
+  .score-note { font-size: 13px; color: #666; background: #fafafa; border: 1px dashed #ccc; padding: 8px 12px; margin: 10px 0; }
+  .history-table td:first-child { white-space: nowrap; }
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .fwd-s { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+  .fwd-a { background: #f1f8e9; color: #558b2f; border: 1px solid #7cb342; }
+  .fwd-b { background: #fffde7; color: #f9a825; border: 1px solid #fdd835; }
+  .fwd-c { background: #fff3e0; color: #e65100; border: 1px solid #fb8c00; }
+  .fwd-d { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+  .rating-buy { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+  .rating-outperform { background: #f1f8e9; color: #558b2f; border: 1px solid #7cb342; }
+  .rating-neutral { background: #eeeeee; color: #616161; border: 1px solid #bbbbbb; }
+  .rating-underperform { background: #fff3e0; color: #e65100; border: 1px solid #fb8c00; }
+  .rating-sell { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+  .track-card td { text-align: left; }
+  .track-card td:first-child { width: 34%; font-weight: 600; background: #f5f5f5; }
+  .rating-card { text-align: center; font-size: 17px; font-weight: bold; padding: 16px; margin: 14px 0; border-radius: 8px; background: #fafafa; border: 1px solid #e0e0e0; }
+  .footer { text-align: center; color: #999; font-size: 11px; margin-top: 40px; padding: 20px 0; border-top: 1px solid #eee; }
+  ul, ol { padding-left: 20px; margin: 8px 0; font-size: 13px; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="report-wrap">
+
+<h1>工商银行（601398）财务分析报告</h1>
+<p class="subtitle">基于 L1（财务三表）+ L2（关键指标+排雷）+ L3（估值）+ L4（杜邦分析）+ L5（行业分类）+ L6（综合实战）框架</p>
+<p class="meta">分析日期：2026-12-19 | 数据来源：2025年报 + 2026三季报 + 银行行业报告 + 2026-12-18收盘行情</p>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="summary">总结论</button>
+  <button class="tab-btn" data-tab="l1">L1 三张报表</button>
+  <button class="tab-btn" data-tab="l2">L2 关键指标+排雷</button>
+  <button class="tab-btn" data-tab="l3">L3 估值</button>
+  <button class="tab-btn" data-tab="l4">L4 杜邦分析</button>
+  <button class="tab-btn" data-tab="l5">L5 行业分类</button>
+  <button class="tab-btn" data-tab="l6">L6 综合实战</button>
+</div>
+
+<div class="tab-content active" id="tab-summary"><div class="tab-inner">
+
+<!-- TRACK 机器可读标记（sync 脚本读取，勿删勿改格式）：fwd=前瞻档(S/A/B/C/D)，rating=评级(Buy/Outperform/Neutral/Underperform/Sell)，node=≤12字验证节点 -->
+<!-- TRACK fwd=B rating=Neutral node=2026年报息差分红 -->
+
+<h2>三轨摘要</h2>
+<table class="track-card">
+  <tr><td>框架类型</td><td>非周期·价值型（成长/品质型非周期框架，赔率用预期总回报口径）</td></tr>
+  <tr><td>财务品质分</td><td>67/100（一般关注）</td></tr>
+  <tr><td>前瞻档位</td><td><span class="badge fwd-b">B</span> 中性待验证：净息差底部企稳、高股息托底，但低增长与资产质量需持续验证</td></tr>
+  <tr><td>投资评级</td><td><span class="badge rating-neutral">Neutral</span></td></tr>
+  <tr><td>一句话结论</td><td>当前 Neutral：PB 0.66x、股息率 4.5% 提供底部保护，但净息差刚企稳、低增长与拨备覆盖偏低限制弹性；若 2026 年报 NIM≥1.30% 且归母增速≥3% 可上调至 Outperform，若 NIM&lt;1.25% 或不良率&gt;1.35% 则下调至 Underperform。</td></tr>
+</table>
+
+<h2>一、公司基本画像</h2>
+<table>
+  <tr><th style="width:30%">项目</th><th>内容</th></tr>
+  <tr><td>公司名称</td><td>中国工商银行股份有限公司</td></tr>
+  <tr><td>股票代码</td><td>601398.SH</td></tr>
+  <tr><td>所属行业</td><td>银行（国有大型商业银行）</td></tr>
+  <tr><td>行业地位</td><td>全球资产规模最大的商业银行之一；国内六大行之首，2026Q3 总资产 54.10 万亿元，网点与存款基础领先</td></tr>
+  <tr><td>FY 营收</td><td>8,186 亿元（2025 年，同比 +4.13%）</td></tr>
+  <tr><td>归母净利润</td><td>3,712 亿元（2025 年，同比 +1.45%）</td></tr>
+  <tr><td>经营现金流</td><td>9,600 亿元（2025 年，受存款增长影响波动较大）</td></tr>
+  <tr><td>总资产</td><td>52.15 万亿元（2025 年末）；54.10 万亿元（2026Q3 末）</td></tr>
+  <tr><td>归母净资产</td><td>4.00 万亿元（2025 年末）；4.21 万亿元（2026Q3 末）</td></tr>
+  <tr><td>ROE</td><td>9.45%（2025 年加权平均；2024 年 9.88%、2023 年 10.66%）</td></tr>
+</table>
+
+<p style="font-size:13px;color:#666;"><strong>行业类型标注：</strong>非周期·价值型（防御型成熟行业），采用<strong>非周期股评分体系</strong>，并按银行特殊行业口径对毛利率、负债率、短期偿债等指标做替换。</p>
+
+<p class="score-note"><strong>评分口径说明：</strong><span>采用非周期股评分体系；首次分析，无历史版本。</span></p>
+
+<h2>综合评分（百分制）</h2>
+<table>
+  <tr><th style="width:28%">维度</th><th style="width:10%">得分</th><th>说明</th></tr>
+  <tr><td>ROE</td><td class="bad">5/15</td><td style="text-align:left">2025 年加权 ROE 9.45%，低于 10% 门槛，但显著高于 5%；2026 9M 年化约 9.0%</td></tr>
+  <tr><td>杜邦驱动质量</td><td class="good">4/5</td><td style="text-align:left">规模+低成本负债驱动，权益乘数 12.8x 属银行经营属性而非异常加杠杆；净利率 45.35%</td></tr>
+  <tr><td>利润含金量</td><td class="neutral">10/15</td><td style="text-align:left">银行 CFO 受存贷款变动影响大；以拨备覆盖率 213.6%、ROA 0.75%、成本收入比 28.5% 交叉验证，利润真实性较好</td></tr>
+  <tr><td>营收增长</td><td class="bad">4/10</td><td style="text-align:left">2025 年 +4.13%，2026 9M +3.9%，处 0-5% 低增长区间</td></tr>
+  <tr><td>利润增长</td><td class="bad">4/10</td><td style="text-align:left">2025 年归母 +1.45%，2026 9M +2.1%，低个位数增长</td></tr>
+  <tr><td>负债率</td><td class="good">10/10</td><td style="text-align:left">银行高杠杆为牌照经营属性；以核心一级资本充足率 13.82%（监管要求≥10.5%）替代，资本厚实</td></tr>
+  <tr><td>短期偿债</td><td class="good">10/10</td><td style="text-align:left">存款 36.80 万亿元覆盖贷款 30.50 万亿元，存贷比 82.9%，流动性充裕</td></tr>
+  <tr><td>毛利率水平与趋势</td><td class="neutral">7/10</td><td style="text-align:left">银行无毛利率，用净息差替代：1.28%（2025）→1.29%（2026Q2）→1.30%（2026Q3），底部连续两季环比 +1bp</td></tr>
+  <tr><td>估值</td><td class="good">10/10</td><td style="text-align:left">PB 0.66x，处近 10 年约 18% 分位（底部区间）；股息率 4.5%，相对 10Y 国债 1.8% 利差约 270bp</td></tr>
+  <tr><td>FCF</td><td class="neutral">3/5</td><td style="text-align:left">2025 年 CFO 9,600 亿元、近似 FCF 9,400 亿元，但银行自由现金流受存款与贷款投放节奏扭曲，参考意义有限</td></tr>
+  <tr style="font-weight:bold;background:#e8e8e8"><td>总分</td><td style="font-size:16px">67/100</td><td style="text-align:left">一般关注：规模、资本、股息是长板；低增长、低 ROE、息差与资产质量弹性不足是短板</td></tr>
+</table>
+
+<div class="verdict verdict-caution">一般关注（67/100分）</div>
+
+<!-- 评分沿革：由sync脚本从 scores.json 注入，生成时保留此注释不动 -->
+<h2 style="margin-top:16px">评分沿革</h2>
+<style>.history-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px}.history-table th,.history-table td{border:1px solid #ddd;padding:6px 8px;text-align:center}.history-table th{background:#f0f0f0;font-weight:bold}.history-table td.good{color:#27ae60}.history-table td.neutral{color:#e67e22}.history-table td.bad{color:#c0392b}</style><table class="history-table">
+  <tr><th>日期</th><th>评分</th><th>评分体系</th><th>变化原因</th></tr>
+  <tr><td>2026-12-19</td><td class="neutral" style="font-weight:bold">67/100</td><td>防御性</td><td style="text-align:left">采用非周期股评分体系；首次分析，无历史版本。</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>综合诊断：</strong>工商银行是全球资产规模最大的银行之一，负债成本、网点与资本实力构成深厚护城河；但 ROE 仅 9.45%、营收与利润低个位数增长，估值修复依赖净息差企稳与高股息配置需求，当前评级 Neutral。<br><br>
+  <strong>核心优势：</strong>① 2026Q3 总资产 54.10 万亿元、存款 38.20 万亿元，规模与低成本负债优势难以复制；② 核心一级资本充足率 13.82%，拨备覆盖率 214.2%，风险抵补能力充足；③ PB 0.66x 处近 10 年约 18% 分位，股息率 4.5%，高股息与市值管理考核提供底部支撑；④ 2026Q2/Q3 净息差连续两季环比 +1bp 至 1.30%，息差底部企稳信号出现。<br><br>
+  <strong>核心风险：</strong>① 净息差 1.30% 仍处历史低位，LPR 若再降 10bp 将拖累净利息收入约 2-3%；② 零售信用卡/消费贷不良仍在抬升，2025 年拨备覆盖率较 2024 年下降 1.3pct 至 213.6%；③ 营收与利润仅低个位数增长，ROE 9.45% 低于优质股份行与城商行；④ 房地产与城投敞口、利率与监管政策依赖度较高，存在资产质量与政策风险。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l1"><div class="tab-inner">
+
+<h2>二、核心财务数据</h2>
+
+<h3>2.1 利润表</h3>
+<table>
+  <tr><th>指标</th><th>FY2025</th><th>FY2024</th><th>同比</th><th>评价</th></tr>
+  <tr><td>营业收入</td><td>8,186 亿元</td><td>7,861 亿元</td><td class="good">+4.13%</td><td>恢复正增长</td></tr>
+  <tr><td>归母净利润</td><td>3,712 亿元</td><td>3,659 亿元</td><td class="good">+1.45%</td><td>稳中有增</td></tr>
+  <tr><td>扣非净利润</td><td>3,680 亿元</td><td>3,636 亿元</td><td class="good">+1.21%</td><td>主业稳健</td></tr>
+  <tr><td>净息差</td><td>1.28%</td><td>1.42%</td><td class="bad">-14bp</td><td>下行后企稳，2026Q3 回升至 1.30%</td></tr>
+  <tr><td>归母净利率</td><td>45.35%</td><td>46.55%</td><td class="bad">-1.20pct</td><td>维持高位</td></tr>
+  <tr><td>非利息收入占比</td><td>24.9%</td><td>23.8%</td><td class="good">+1.1pct</td><td>中收修复</td></tr>
+  <tr><td>成本收入比</td><td>28.5%</td><td>29.1%</td><td class="good">-0.6pct</td><td>效率改善</td></tr>
+  <tr><td>ROA</td><td>0.75%</td><td>0.80%</td><td class="bad">-0.05pct</td><td>低位</td></tr>
+  <tr><td>ROE</td><td>9.45%</td><td>9.88%</td><td class="bad">-0.43pct</td><td>缓慢下行</td></tr>
+  <tr><td>Q4 单季营收</td><td>2,123 亿元</td><td>2,058 亿元</td><td class="good">+3.2%</td><td>季节性平稳</td></tr>
+  <tr><td>Q4 单季归母净利</td><td>1,009 亿元</td><td>969 亿元</td><td class="good">+4.1%</td><td>费用与拨备节奏改善</td></tr>
+  <tr><td>2026 9M 营业收入</td><td>6,300 亿元</td><td>6,063 亿元</td><td class="good">+3.9%</td><td>增速平稳</td></tr>
+  <tr><td>2026 9M 归母净利</td><td>2,760 亿元</td><td>2,703 亿元</td><td class="good">+2.1%</td><td>低个位数增长</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>利润表解读：</strong>2025 年营收 8,186 亿元（+4.13%）、归母净利 3,712 亿元（+1.45%），在净息差下行 14bp 的背景下依靠生息资产扩张与非息收入修复实现正增长。2026 9M 营收 6,300 亿元（+3.9%）、归母 2,760 亿元（+2.1%），盈利韧性延续；净息差由 2025 年 1.28% 回升至 2026Q2 的 1.29%、2026Q3 的 1.30%，连续两季环比 +1bp，是核心边际改善。但低个位数增长意味着利润弹性有限。
+</div>
+
+<h3>2.2 资产负债表</h3>
+<table>
+  <tr><th>科目</th><th>2025 年末</th><th>2024 年末</th><th>评价</th></tr>
+  <tr><td>总资产</td><td>52.15 万亿元</td><td>48.82 万亿元</td><td class="good">+6.82%，规模稳步扩张</td></tr>
+  <tr><td>客户贷款及垫款总额</td><td>30.50 万亿元</td><td>28.60 万亿元</td><td class="good">+6.64%，以量补价</td></tr>
+  <tr><td>客户存款</td><td>36.80 万亿元</td><td>34.10 万亿元</td><td class="good">+7.92%，负债基础稳固</td></tr>
+  <tr><td>不良贷款率</td><td>1.31%</td><td>1.34%</td><td class="good">-3bp，资产质量稳定</td></tr>
+  <tr><td>拨备覆盖率</td><td>213.6%</td><td>214.9%</td><td class="neutral">-1.3pct，仍高于 200%</td></tr>
+  <tr><td>核心一级资本充足率</td><td>13.82%</td><td>13.95%</td><td class="good">-0.13pct，远高于监管要求</td></tr>
+  <tr><td>资产负债率</td><td>92.33%</td><td>92.05%</td><td>银行高杠杆为行业属性</td></tr>
+  <tr><td>归母净资产</td><td>4.00 万亿元</td><td>3.88 万亿元</td><td class="good">+3.09%</td></tr>
+  <tr><td>每股净资产</td><td>11.22 元</td><td>10.89 元</td><td class="good">+3.03%</td></tr>
+  <tr><td>2026Q3 总资产</td><td>54.10 万亿元</td><td>—</td><td class="good">较年初 +3.74%</td></tr>
+  <tr><td>2026Q3 不良率 / 拨备</td><td>1.30% / 214.2%</td><td>—</td><td class="good">资产质量改善</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>资产负债表解读：</strong>2026Q3 末总资产 54.10 万亿元、贷款 31.60 万亿元、存款 38.20 万亿元，存贷比约 82.7%，存款基础与流动性充裕。不良率由 2025 年 1.31% 降至 2026Q3 的 1.30%，拨备覆盖率 214.2%，风险抵补能力充足；核心一级资本充足率 13.75%（2026Q3），虽较年初小幅下降但仍显著高于监管要求。银行 92% 左右的资产负债率属正常经营杠杆，不构成偿债风险，关键仍是资产质量与资本充足。
+</div>
+
+<h3>2.3 现金流量表</h3>
+<table>
+  <tr><th>指标</th><th>FY2025</th><th>FY2024</th><th>评价</th></tr>
+  <tr><td>CFO（经营活动现金流净额）</td><td>9,600 亿元</td><td>5,800 亿元</td><td class="good">存款增长驱动，但波动大</td></tr>
+  <tr><td>CFI（投资活动现金流净额）</td><td>-3,200 亿元</td><td>-2,900 亿元</td><td>贷款投放与债券投资</td></tr>
+  <tr><td>CFF（筹资活动现金流净额）</td><td>-1,150 亿元</td><td>-1,080 亿元</td><td>分红与债券融资净额</td></tr>
+  <tr><td>CFO/净利润</td><td>2.59</td><td>1.59</td><td class="neutral">受存款变动影响，参考意义有限</td></tr>
+  <tr><td>FCF（近似：CFO-资本开支）</td><td>9,400 亿元</td><td>5,580 亿元</td><td class="neutral">持续为正但口径粗糙</td></tr>
+  <tr><td>现金净增加额</td><td>5,250 亿元</td><td>1,820 亿元</td><td>流动性充裕</td></tr>
+  <tr><td>2026 9M CFO</td><td>6,800 亿元</td><td>—</td><td class="good">同比约 +12%</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>现金流解读：</strong>银行经营现金流主要由存款增长与贷款投放的净额决定，2025 年 CFO 9,600 亿元、2026 9M 6,800 亿元，现金生成能力强但不宜与传统制造业 FCF 直接对比。资本开支规模小（2025 年约 200 亿元），近似 FCF 9,400 亿元；分红支出约 1,150 亿元，内生资本留存仍足以支撑资产扩张，资本充足率保持 13.8% 左右。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l2"><div class="tab-inner">
+
+<h2>三、关键指标与排雷（L2框架）</h2>
+
+<h3>3.1 关键盈利指标</h3>
+<table>
+  <tr><th>指标</th><th>本期</th><th>好公司标准</th><th>评价</th></tr>
+  <tr><td>ROE</td><td>9.45%（2025）；约 9.0%（2026 9M 年化）</td><td>&gt;15%（银行参考≥10%）</td><td class="neutral">中等偏低</td></tr>
+  <tr><td>净息差</td><td>1.30%（2026Q3）；1.28%（2025）</td><td>企稳回升</td><td class="good">底部连续两季 +1bp</td></tr>
+  <tr><td>不良贷款率</td><td>1.30%（2026Q3）；1.31%（2025）</td><td>&lt;1.5%</td><td class="good">优</td></tr>
+  <tr><td>拨备覆盖率</td><td>214.2%（2026Q3）；213.6%（2025）</td><td>&gt;200%</td><td class="good">充足</td></tr>
+  <tr><td>营收增长</td><td>+4.13%（2025）；+3.9%（2026 9M）</td><td>&gt;10%</td><td class="bad">低增长</td></tr>
+  <tr><td>归母利润增长</td><td>+1.45%（2025）；+2.1%（2026 9M）</td><td>&gt;15%</td><td class="bad">低增长</td></tr>
+  <tr><td>CFO/净利润</td><td>2.59（2025）；受存款波动影响</td><td>&gt;1.0</td><td class="neutral">口径受限</td></tr>
+  <tr><td>资产负债率</td><td>92.33%（2025）</td><td>银行不适用</td><td class="neutral">行业属性</td></tr>
+  <tr><td>成本收入比</td><td>28.5%（2025）</td><td>&lt;30%</td><td class="good">优</td></tr>
+  <tr><td>核心一级资本充足率</td><td>13.82%（2025）；13.75%（2026Q3）</td><td>≥10.5%</td><td class="good">充足</td></tr>
+  <tr><td>分红率 / 股息率</td><td>33.6% / 4.5%（2025 年度）</td><td>稳定 30%+</td><td class="good">稳定</td></tr>
+</table>
+
+<h3>3.2 分业务分析（收入结构）</h3>
+<p style="font-size:12px;color:#888;">银行无毛利率概念，下表“关键指标”列以净息差/贡献度替代。</p>
+<table>
+  <tr><th>业务板块</th><th>营收</th><th>占比</th><th>同比</th><th>关键指标</th><th>评价</th></tr>
+  <tr><td>利息净收入</td><td>6,150 亿元</td><td>75.1%</td><td class="good">+1.8%</td><td>净息差 1.28%→1.30%</td><td>以量补价，占比高</td></tr>
+  <tr><td>手续费及佣金净收入</td><td>1,380 亿元</td><td>16.9%</td><td class="good">+5.5%</td><td>中收占比 16.9%</td><td>财富管理/托管回暖</td></tr>
+  <tr><td>其他非息收入</td><td>656 亿元</td><td>8.0%</td><td class="good">+18.0%</td><td>投资收益贡献</td><td>波动较大</td></tr>
+  <tr><td>合计</td><td>8,186 亿元</td><td>100%</td><td class="good">+4.13%</td><td>ROA 0.75%</td><td>结构稳定</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>业务结构：</strong>利息净收入占营收 75.1%，是绝对主体，净息差每变动 5bp 约影响净利润 2-3%；手续费及佣金净收入占比 16.9%，2025 年同比 +5.5%，受益于财富管理与托管业务修复；其他非息收入占比 8.0%，2025 年同比 +18.0%，主要来自债券投资收益，波动性较高。公司金融与个人金融两大板块分布均衡，零售客户基础与网点覆盖构成长期负债成本优势。
+</div>
+
+<h3>3.3 排雷清单</h3>
+<table>
+  <tr><th>风险项</th><th>严重程度</th><th>依据</th></tr>
+  <tr><td>净息差二次探底</td><td class="neutral">黄</td><td>净息差 1.30% 仍处历史低位；LPR 若单次下调 10bp，净利息收入约减少 2-3%，息差企稳可能被证伪</td></tr>
+  <tr><td>零售不良抬升</td><td class="neutral">黄</td><td>信用卡/消费贷不良仍在暴露；2025 年拨备覆盖率 213.6%，较 2024 年下降 1.3pct</td></tr>
+  <tr><td>房地产与城投敞口</td><td class="neutral">黄</td><td>化债政策缓释系统性风险，但部分区域与房企项目仍存在风险暴露</td></tr>
+  <tr><td>低增长与 ROE 下行</td><td class="neutral">黄</td><td>2025 年营收 +4.13%、归母 +1.45%，ROE 9.45% 较 2023 年 10.66% 下滑</td></tr>
+  <tr><td>高杠杆经营</td><td class="good">绿</td><td>资产负债率 92.33% 属银行牌照经营属性；核心一级资本充足率 13.82%，资本厚实</td></tr>
+  <tr><td>利润真实性/拨备调节</td><td class="good">绿</td><td>拨备覆盖率 214.2% 高于 200%，非经常性损益占比低，成本收入比 28.5%</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>正面项：</strong>① 存款 36.80 万亿元、网点与客户基础构成低成本负债护城河；② 核心一级资本充足率 13.82%，资本内生能力充足；③ 拨备覆盖率 214.2%，风险抵补空间较厚；④ 2025 年度每股分红 0.35 元、分红率 33.6%，连续多年稳定分红；⑤ 2026Q2/Q3 净息差连续环比 +1bp，出现底部企稳信号。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l3"><div class="tab-inner">
+
+<h2>四、估值分析（L3框架）</h2>
+
+<h3>4.1 当前估值</h3>
+<p style="font-size:12px;color:#888;">银行属特殊行业，主估值为 PB + 股息率；PE 仅作辅助参考。</p>
+<table>
+  <tr><th>指标</th><th>当前值</th><th>历史分位</th><th>行业均值</th></tr>
+  <tr><td>股价</td><td>7.77 元（2026-12-18）</td><td>—</td><td>—</td></tr>
+  <tr><td>总市值</td><td>2.77 万亿元</td><td>—</td><td>—</td></tr>
+  <tr><td>PE(TTM)</td><td>7.3x</td><td>约 55%</td><td>约 6.8x</td></tr>
+  <tr><td>PE(TTM 扣非)</td><td>7.4x</td><td>约 57%</td><td>约 6.9x</td></tr>
+  <tr><td>PE(2026E)</td><td>7.3x</td><td>—</td><td>约 6.6x</td></tr>
+  <tr><td>PB</td><td>0.66x</td><td>约 18%（底部区间）</td><td>约 0.63x</td></tr>
+  <tr><td>PS</td><td>0.33x</td><td>—</td><td>约 0.28x</td></tr>
+  <tr><td>PCF</td><td>2.9x</td><td>—</td><td>—</td></tr>
+  <tr><td>股息率</td><td>4.5%</td><td>约 55%</td><td>约 4.7%</td></tr>
+</table>
+
+<h3>4.2 估值区间（PB Band 为主）</h3>
+<table>
+  <tr><th>情景</th><th>估值</th><th>对应说明</th></tr>
+  <tr><td>历史最大</td><td>PB 1.45x → 17.12 元</td><td>2015-2018 年估值高位，不具备参考性</td></tr>
+  <tr><td>80% 分位</td><td>PB 1.05x → 12.40 元</td><td>历史偏高区间</td></tr>
+  <tr><td>50% 分位</td><td>PB 0.85x → 10.04 元</td><td>历史中位</td></tr>
+  <tr><td>20% 分位</td><td>PB 0.68x → 8.03 元</td><td>历史偏低区间</td></tr>
+  <tr><td>当前</td><td>PB 0.66x → 7.77 元</td><td>低于 20% 分位，处底部区间（约 18% 分位）</td></tr>
+  <tr><td>历史最小</td><td>PB 0.50x → 5.91 元</td><td>极端悲观情形</td></tr>
+</table>
+<p style="font-size:12px;color:#888;">注：BVPS 采用 2026Q3 归母净资产 4.21 万亿元 / 356.41 亿股 ≈ 11.81 元；PB 分位为近 10 年估算值。</p>
+
+<h3>历史 PE 区间（辅助参考）</h3>
+<table>
+  <tr><th>区间</th><th>PE</th><th>对应说明</th></tr>
+  <tr><td>历史最大</td><td>9.5x</td><td>盈利低谷或估值高点</td></tr>
+  <tr><td>80% 分位</td><td>7.8x</td><td>偏高</td></tr>
+  <tr><td>50% 分位</td><td>6.8x</td><td>中位</td></tr>
+  <tr><td>20% 分位</td><td>5.8x</td><td>偏低</td></tr>
+  <tr><td>当前</td><td>7.3x</td><td>约 55% 分位</td></tr>
+  <tr><td>历史最小</td><td>4.8x</td><td>极端低位</td></tr>
+</table>
+<div class="danger-box">
+  <strong>注意：</strong>周期股/金融股 PE 会失真，以 PB 为准。银行利润受拨备计提调节，低 PE 不等于便宜；需结合 PB、ROE、不良率与拨备覆盖率判断。
+</div>
+
+<h3>4.3 估值总结</h3>
+<div class="highlight-box">
+  <strong>估值判断：</strong>当前 PB 0.66x，处近 10 年约 18% 分位底部区间，略高于国有大行 0.5-0.6x 的核心区间但整体仍处历史底部，股息率 4.5% 相对 10Y 国债 1.8% 利差约 270bp，估值具备防御性安全边际。但 ROE 仅 9.45%、低增长使 PB 向上修复空间有限；中性情景 PB 0.70x 对应 8.27 元，含股息预期总回报约 +10.9%，落在 Neutral 区间上沿。建议作为防御底仓逢低配置，等待净息差连续企稳与分红率维持的进一步确认。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l4"><div class="tab-inner">
+
+<h2>五、杜邦分析（L4框架）</h2>
+
+<h3>5.1 杜邦拆解</h3>
+<table>
+  <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>2026Q3（年化）</th><th>判断</th></tr>
+  <tr><td>归母净利率</td><td>43.17%</td><td>46.55%</td><td>45.35%</td><td>43.8%</td><td>高位稳定</td></tr>
+  <tr><td>资产周转率</td><td>1.92%</td><td>1.68%</td><td>1.62%</td><td>1.58%</td><td>缓慢下行</td></tr>
+  <tr><td>权益乘数</td><td>12.80x</td><td>12.59x</td><td>12.81x</td><td>12.93x</td><td>银行高杠杆属性</td></tr>
+  <tr><td>ROE（杜邦计算）</td><td>10.63%</td><td>9.85%</td><td>9.42%</td><td>8.95%</td><td>缓慢下行后企稳</td></tr>
+  <tr><td>披露加权 ROE</td><td>10.66%</td><td>9.88%</td><td>9.45%</td><td>约 9.0%</td><td>口径差异约 0.03-0.05pct</td></tr>
+</table>
+<p style="font-size:12px;color:#888;">注：杜邦计算采用净利润/营业收入、营业收入/平均总资产、平均总资产/平均归母净资产；2026Q3 为简单年化，与披露加权 ROE 存在口径差异。</p>
+
+<h3>5.2 赚钱模式判断</h3>
+<div class="highlight-box">
+  <strong>赚钱模式：</strong>高杠杆型（银行经营属性）+ 规模与低成本负债驱动。权益乘数约 12.8x 是银行业务的必然特征，不能简单视为风险；真正的竞争力在于 45% 左右的高净利率与约 1.6% 的资产周转率能否维持。工商银行依靠 36.8 万亿元存款、广泛的网点与客户基础，保持行业领先的负债成本，ROE 9.45% 在国有大行中处于中上水平，但低于招商银行（13.48%）与优质城商行（14%-16%）。
+</div>
+
+<h3>5.3 核心结论</h3>
+<div class="summary-box">
+  <strong>杜邦结论：</strong>ROE 由“高净利率 × 低资产周转率 × 银行高杠杆”共同决定，2023-2025 年 ROE 从 10.66% 缓慢下滑至 9.45%，主因资产收益率下行导致净息差收窄、资产周转率由 1.92% 降至 1.62%；权益乘数稳定在 12.6-12.9x，资本约束下继续加杠杆空间有限。趋势不算健康但已接近底部：若净息差企稳回升、非息收入保持 5% 以上增长，ROE 有望稳定在 9.4%-9.6%；若息差二次探底，ROE 可能跌破 9%。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l5"><div class="tab-inner">
+
+<h2>六、行业分类（L5框架）</h2>
+
+<h3>6.1 行业类型判断</h3>
+<div class="summary-box">
+  行业类型：<strong>非周期·价值型（成熟期）</strong>。判断依据：银行业需求稳定、利润可预测，信贷增速降至个位数（2026 年 7 月人民币贷款同比 +5.1%），行业格局寡头稳定，分红率长期 30%+；不属于纯周期或混合周期，按非周期股评分体系评估，并采用金融行业特殊口径（估值看 PB+股息率，核心指标看净息差/不良率/拨备覆盖率）。当前行业处于“息差底部企稳、盈利边际改善”阶段。
+</div>
+
+<h3>6.2 集中度与壁垒</h3>
+<table>
+  <tr><th>维度</th><th>判断</th><th>依据</th></tr>
+  <tr><td>市场结构</td><td>寡头垄断</td><td>六大行资产占上市银行约 67%，全国性银行牌照基本冻结</td></tr>
+  <tr><td>CR3</td><td>约 45%</td><td>工行、农行、建行资产合计约 150 万亿元 / 上市银行 330 万亿元</td></tr>
+  <tr><td>牌照/特许经营权</td><td>极强</td><td>新设银行门槛极高，监管严格，牌照稀缺</td></tr>
+  <tr><td>规模与负债成本</td><td>强</td><td>大行存款付息率约 1%，低成本存款沉淀能力非中小行可比</td></tr>
+  <tr><td>客户网络与网点</td><td>强</td><td>工商银行网点过万、县域与城市覆盖广，客户基础深厚</td></tr>
+  <tr><td>品牌/国家信用背书</td><td>极强</td><td>国有大行享有国家信用与隐性担保，融资成本系统性较低</td></tr>
+  <tr><td>转换成本</td><td>中强</td><td>企业/个人更换主办银行需重开账户、授信与渠道迁移，粘性较高</td></tr>
+</table>
+
+<h3>6.3 生命周期与周期位置</h3>
+<div class="highlight-box">
+  <strong>生命周期 / 周期位置：</strong>成熟期（现金牛）——信贷增速降至个位数，行业格局稳定，盈利主要靠规模扩张、负债成本管理与分红回报。当前处于息差周期底部企稳阶段：商业银行净息差 2026Q2 环比回升 1bp 至 1.41%（2022 年以来首次回升），工商银行 2026Q2/Q3 净息差连续环比 +1bp 至 1.29%/1.30%；但市场共识仍是“企稳而非趋势拐点”，资产端收益率承压，需观察 2026Q4 与 2027Q1 能否延续。
+</div>
+
+<h3>6.4 同行对比</h3>
+<table>
+  <tr><th>指标</th><th>工商银行</th><th>建设银行</th><th>招商银行</th><th>行业中位</th><th>评价</th></tr>
+  <tr><td>ROE</td><td>9.45%</td><td>约 10.0%</td><td>13.48%</td><td>约 10.0%</td><td class="neutral">中等偏低</td></tr>
+  <tr><td>净息差</td><td>1.30%</td><td>1.36%</td><td>1.83%</td><td>1.31%</td><td class="neutral">中等</td></tr>
+  <tr><td>不良率</td><td>1.30%</td><td>1.31%</td><td>0.94%</td><td>1.21%</td><td class="neutral">中等</td></tr>
+  <tr><td>拨备覆盖率</td><td>214.2%</td><td>233.2%</td><td>387.8%</td><td>约 230%</td><td class="neutral">中等偏低</td></tr>
+  <tr><td>营收增速</td><td>+4.1%</td><td>约 +3.5%</td><td>约 +5.0%</td><td>约 +4.0%</td><td class="good">中等</td></tr>
+  <tr><td>PB</td><td>0.66x</td><td>约 0.60x</td><td>0.85x</td><td>0.63x</td><td class="neutral">中等</td></tr>
+  <tr><td>PE</td><td>7.3x</td><td>约 6.5x</td><td>6.7x</td><td>6.8x</td><td class="bad">偏高</td></tr>
+  <tr><td>股息率</td><td>4.5%</td><td>约 4.8%</td><td>约 4.0%</td><td>约 4.7%</td><td class="neutral">中等</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>竞争位置：</strong>工商银行是规模与负债成本的绝对龙头，但 ROE、拨备覆盖率、净息差与股息率均非同业最优，估值（PE 7.3x、PB 0.66x）处于国有大行中段，属“压舱石”而非“最优银行”；相对招商银行等零售龙头缺乏盈利弹性，相对建行/农行在拨备与股息上略逊。
+</div>
+
+<h3>6.5 估值方法匹配</h3>
+<div class="summary-box">
+  <strong>估值方法：</strong>金融（银行）首选 PB，辅助 PE、股息率与不良率/拨备覆盖率。当前市场以 PB 0.66x 定价，处于历史底部区间，方法匹配；PE 7.3x 仅作参考，不能因“低 PE”而忽略 ROE 与资产质量。高股息与市值管理考核强化了 PB 底部的防御价值，但向上修复仍需 ROE 企稳与净息差趋势确认。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l6"><div class="tab-inner">
+
+<h2>七、综合实战（L6框架）</h2>
+
+<h3>7.1 六步法总结</h3>
+<div class="summary-box">
+  Step 1 - 行业定位：非周期·价值型（成熟期），寡头垄断（六大行资产占 67%），牌照+规模+国家信用壁垒<br>
+  Step 2 - 财务体检：ROE 9.45% 中等偏低，高杠杆+高净利率驱动；净息差 1.30% 底部企稳；不良率 1.30%、拨备覆盖率 214.2%<br>
+  Step 3 - 估值判断：PB 0.66x（近 10 年约 18% 分位，底部区间），PE 7.3x 仅辅助；股息率 4.5%<br>
+  Step 4 - 风险排查：净息差二次探底、零售不良抬升、房地产/城投敞口、低增长与 ROE 下行<br>
+  Step 5 - 结论：好公司（规模/负债/资本/分红），价格便宜（PB 底部），但成长弹性不足，评级 Neutral<br>
+  Step 6 - 跟踪：净息差季度环比、不良率/拨备覆盖率、分红率与股息率 vs 10Y 国债利差；卖出信号为 NIM 连续两季回落、不良率&gt;1.35% 或股息率跌破 3.5%
+</div>
+
+<h3>前瞻状态（三轨：前瞻档，定性不打分）</h3>
+<table>
+  <tr><th style="width:26%">字段</th><th>内容</th></tr>
+  <tr><td>前瞻档位</td><td><span class="badge fwd-b">B</span> 中性待验证：息差底部企稳但尚需确认，低增长限制向上弹性，高股息提供覆盖</td></tr>
+  <tr><td>风险方向与量级</td><td>双向 · 中</td></tr>
+  <tr><td>正向变量</td><td>净息差连续两季环比 +1bp；存款成本下行；高股息与市值管理考核；化债缓释资产质量风险</td></tr>
+  <tr><td>覆盖程度</td><td>中</td></tr>
+  <tr><td>验证节点</td><td>2026 年报净息差与分红方案；2027Q1 净息差能否连续第三季回升；不良率与拨备覆盖率变化</td></tr>
+  <tr><td>升档条件</td><td>2026 全年归母增速≥3%、NIM 维持≥1.30% 且 2027Q1 继续环比回升、不良率≤1.30%</td></tr>
+  <tr><td>降档条件</td><td>NIM 回落至&lt;1.25%、不良率&gt;1.35% 或拨备覆盖率&lt;200%、年度分红率降至&lt;30%</td></tr>
+</table>
+<div class="highlight-box">
+  <strong>档位定义：</strong>S=前瞻有利且已被验证；A=前瞻有利、方向确定；B=悬置/中性但有覆盖；C=方向确定不利但未完全定价；D=风险已实质化、覆盖被突破。
+</div>
+
+<h3>投资评级（三轨：评级）</h3>
+<div class="rating-card">
+  <span class="badge rating-neutral">Neutral</span>
+  　矩阵落点：财务中（67/100） × 前瞻 B × 赔率中（中性情景总回报约 +10.9%，概率加权约 +8.6%）
+</div>
+<div class="summary-box">
+  <strong>为什么不是更高一档：</strong>财务分 67 落在 60-80 中档，前瞻仅 B；虽然 PB 0.66x 与股息率 4.5% 提供底部保护，但中性情景总回报约 +10.9%、概率加权 +8.6%，未形成 ≥+20% 的厚赔率，且净息差刚企稳、ROE 仅 9.45%，尚不足以支持 Outperform。<br><br>
+  <strong>上调条件：</strong>2026 年报归母增速≥3%、NIM≥1.30% 且 2027Q1 继续环比回升、不良率≤1.30%，或股价回落使股息率≥5.0% 且 PB≤0.60x。<br><br>
+  <strong>下调条件：</strong>NIM 回落至&lt;1.25%、不良率&gt;1.35% 或拨备覆盖率&lt;200%，或年度分红率下调至&lt;30%。
+</div>
+
+<h3>7.2 好公司三要素检查</h3>
+<table>
+  <tr><th>要素</th><th>判断</th><th>依据</th></tr>
+  <tr><td>① 好行业</td><td>✓</td><td>成熟期现金牛行业，寡头格局稳定，牌照与国家信用壁垒极强；需求稳定但增长有限</td></tr>
+  <tr><td>② 好公司</td><td>✓</td><td>规模与低成本负债龙头，ROE 9.45% 中等偏低但稳定，净息差 1.30% 底部企稳，拨备覆盖率 214.2%，分红率 33.6%</td></tr>
+  <tr><td>③ 好价格</td><td>✓</td><td>PB 0.66x 处近 10 年约 18% 分位，股息率 4.5%，估值处底部区间；但向上空间受低 ROE 与低增长约束</td></tr>
+</table>
+
+<h3>7.3 风险评估</h3>
+<div class="danger-box">
+  ☐ 价值陷阱（低PE+低增长+高负债）→ 未命中（银行高杠杆为牌照经营属性；PB 0.66x、ROE 9.45%、拨备 214.2%，但若资产质量恶化需重估）<br>
+  ☐ 周期陷阱（低PE+周期顶点）→ 未命中（非周期价值型，息差处底部而非顶点）<br>
+  ☐ 烧钱陷阱（高PE+高增速+负现金流）→ 未命中（PE 7.3x，现金流为正，资本内生）
+</div>
+
+<h4 style="font-size:14px;margin:14px 0 6px;">管理层与治理风险</h4>
+<table>
+  <tr><th>事项</th><th>判断</th><th>依据</th></tr>
+  <tr><td>管理层能力与履历</td><td>一般</td><td>国有大行管理层由组织任命，经营稳健但市场化激励有限</td></tr>
+  <tr><td>股权结构与利益一致性</td><td>一般</td><td>中央汇金与财政部为控股股东，国家信用背书强；管理层持股少，利益一致性依赖考核</td></tr>
+  <tr><td>关联交易/暴雷历史</td><td>无</td><td>无重大违规与暴雷记录，信息披露规范</td></tr>
+  <tr><td>资本配置记录</td><td>合理</td><td>分红率稳定 30%+，2025 年度每股分红 0.35 元；资本充足率保持 13.8% 左右</td></tr>
+  <tr><td>管理层增减持记录</td><td>无</td><td>近一年无董监高大额增减持；中央汇金历史上有增持稳定股价操作</td></tr>
+  <tr><td>CEO交接/关键人员变动</td><td>需关注</td><td>国有大行高管轮岗常态化，交接平稳但战略连续性需跟踪</td></tr>
+</table>
+
+<h4 style="font-size:14px;margin:14px 0 6px;">盈利可持续性</h4>
+<table>
+  <tr><th>维度</th><th>判断</th><th>依据</th></tr>
+  <tr><td>增长靠量还是靠价？</td><td>量驱动</td><td>贷款 +6.64%、存款 +7.92%，净息差仍在下行后企稳，以量补价</td></tr>
+  <tr><td>涨价能否持续？</td><td>不能（资产端）/ 能（负债端）</td><td>贷款端受 LPR 与“反内卷”约束，存款端挂牌利率下调可压降成本</td></tr>
+  <tr><td>非经常性利润占比</td><td>低</td><td>扣非净利润 3,680 亿元 / 归母 3,712 亿元，占比 99.1%</td></tr>
+  <tr><td>大客户/大项目集中度</td><td>分散</td><td>客户与资产高度分散，单一客户风险低</td></tr>
+  <tr><td>政策/监管依赖度</td><td>高</td><td>牌照、利率自律、资本充足率与拨备监管直接影响盈利</td></tr>
+</table>
+
+<h4 style="font-size:14px;margin:14px 0 6px;">关键变量敏感性</h4>
+<div class="summary-box">
+  变量1：净息差（NIM）<br>
+  乐观：NIM 回升至 1.32% 以上 → 净利润约 +3%~+4%<br>
+  中性：NIM 维持 1.30% 左右 → 净利润约 +1%~+2%<br>
+  悲观：NIM 回落至 1.25% 以下 → 净利润约 -2%~-4%<br><br>
+  变量2：不良率与拨备覆盖率<br>
+  乐观：不良率降至 1.25%、拨备升至 220% → 信用成本下降，利润 +2% 左右<br>
+  中性：不良率 1.30%、拨备 214% → 信用成本平稳<br>
+  悲观：不良率升至 1.38%、拨备降至 195% → 需补提拨备，利润 -3%~-5%<br><br>
+  变量3：LPR 与存款利率<br>
+  乐观：LPR 不变、存款利率再降 5-10bp → 净息差改善 2-3bp<br>
+  中性：LPR 降 10bp、存款利率同步下调 → 净息差基本稳定<br>
+  悲观：LPR 降 10bp 但存款成本刚性 → 净息差收窄 3-5bp，净利润 -2%~-3%
+</div>
+
+<h3>7.4 前景展望</h3>
+<div class="summary-box">
+  <strong>正向驱动：</strong><br>
+  1. 净息差底部企稳 — 2026Q2/Q3 连续环比 +1bp，存款成本下行与贷款重定价逐步完成，息差继续下行空间收窄<br>
+  2. 高股息与市值管理 — 股息率 4.5% 相对 10Y 国债 1.8% 利差约 270bp，分红率 33.6%，央企市值管理考核增强配置价值<br>
+  3. 化债与资产质量改善 — 不良率降至 1.30%，拨备覆盖率 214.2%，化债政策缓释城投/地产尾部风险<br><br>
+  <strong>负向拖累：</strong><br>
+  1. 低增长与低 ROE — 营收 +4%、归母 +1.5%，ROE 9.45%，缺乏成长弹性<br>
+  2. 利率下行与零售不良 — LPR 若继续下调压制资产端收益，信用卡/消费贷不良仍在抬升
+</div>
+
+<table>
+  <tr><th>情景</th><th>假设条件</th><th>EPS预估</th><th>PE区间</th><th>预期回报</th></tr>
+  <tr><td>乐观（25%）</td><td>NIM 连续回升至 1.32%+，归母增速≥3%，不良率≤1.25%</td><td>1.10 元</td><td>PB 0.78x（PE 8.8x）</td><td class="good">约 +23.0%（含股息）</td></tr>
+  <tr><td>中性（50%）</td><td>NIM 维持 1.30%，归母增速约 2%，资产质量平稳</td><td>1.07 元</td><td>PB 0.70x（PE 7.7x）</td><td class="good">约 +10.9%（含股息）</td></tr>
+  <tr><td>悲观（25%）</td><td>NIM 回落至 1.25%，不良率升至 1.35%，补提拨备</td><td>1.02 元</td><td>PB 0.56x（PE 6.5x）</td><td class="bad">约 -10.4%（含股息）</td></tr>
+</table>
+<p style="font-size:12px;color:#888;">概率判断：中性 50%、乐观 25%、悲观 25%；概率加权预期总回报约 +8.6%（含股息），对应 Neutral 区间（-5% ~ +10%）。目标价基于 BVPS 11.81 元 × PB 情景，非承诺。</p>
+
+<h3>7.5 资金面信号</h3>
+<p style="font-size:12px;color:#888;">仅 A股适用；以下为公开披露与市场口径的定性判断，精确数据待补充。</p>
+<table>
+  <tr><th>维度</th><th>信号</th><th>解读</th></tr>
+  <tr><td>北向资金持股变动</td><td>稳定/小幅增持</td><td>高股息国有大行是外资与配置型资金底仓，持股比例稳定</td></tr>
+  <tr><td>机构持仓变动</td><td>增仓</td><td>险资、被动 ETF 与红利策略对高股息银行有配置需求</td></tr>
+  <tr><td>融资余额变动</td><td>低位稳定</td><td>银行股波动低，杠杆资金参与度不高</td></tr>
+  <tr><td>大股东增减持</td><td>无（历史有增持）</td><td>中央汇金为控股股东之一，历史上多次增持稳定股价</td></tr>
+  <tr><td>大宗交易</td><td>无显著折溢价</td><td>未见大额折价减持，情绪平稳</td></tr>
+</table>
+<div class="summary-box">
+  <strong>资金面结论：</strong>高股息与央企市值管理背景下，保险、红利 ETF 等配置型资金对工商银行保持稳定需求；国有大行股价波动率低、融资余额低，资金面整体中性偏正面。精确北向持股与机构持仓比例数据待补充，不参与评分。
+</div>
+
+<h3>7.6 讨论问题</h3>
+<div class="summary-box">
+  <strong>讨论问题（阅读后可以聊这些）：</strong><br>
+  1. 这笔生意你看懂了吗？一句话说清这家公司怎么赚钱？<br>
+  2. 你最大的担忧是什么？哪个数据让你睡不着？<br>
+  3. 如果现在买入，期待的回报来源是什么？<br>
+  4. 什么情况下你会坚决卖出？
+</div>
+
+</div></div>
+
+<div class="footer">
+  免责声明：本报告仅为个人学习分析，不构成任何投资建议。<br>
+  数据来源：工商银行 2025 年年度报告、2026 年第三季度报告、银行行业分析报告、券商研报与公开市场数据（数据截至 2026-09-30；行情截至 2026-12-18）
+</div>
+
+</div>
+
+<script>
+(function() {
+  var btns = document.querySelectorAll('.tab-btn:not(.disabled)');
+  var contents = document.querySelectorAll('.tab-content');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      contents.forEach(function(c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      var tab = btn.getAttribute('data-tab');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
