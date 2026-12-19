@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中航重机(600765) 财务分析报告</title>
+<style>
+  @page { margin: 2cm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a; line-height: 1.8; padding: 0;
+    background: #f5f5f5;
+  }
+  .report-wrap { max-width: 800px; margin: 0 auto; background: #fff; }
+  h1 { font-size: 24px; text-align: center; margin-bottom: 4px; padding-top: 30px; color: #1a1a1a; }
+  .subtitle { text-align: center; color: #666; font-size: 13px; margin-bottom: 6px; }
+  .meta { text-align: center; color: #999; font-size: 12px; margin-bottom: 20px; }
+  .tab-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; background: #fff; border-bottom: 2px solid #ddd;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .tab-btn {
+    flex: 0 0 auto; padding: 10px 16px; font-size: 13px; cursor: pointer;
+    border: none; background: #f5f5f5; color: #666;
+    border-right: 1px solid #ddd; transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e8e8e8; }
+  .tab-btn.active { background: #fff; color: #1a1a1a; font-weight: bold; border-bottom: 2px solid #1a1a1a; margin-bottom: -2px; }
+  .tab-btn.disabled { color: #ccc; cursor: not-allowed; background: #fafafa; }
+  .tab-content { display: none; padding: 0; }
+  .tab-content.active { display: block; }
+  .tab-inner { padding: 0 12px; }
+  h2 {
+    font-size: 18px; margin: 28px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid #1a1a1a; color: #1a1a1a;
+  }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: #333; }
+  .bad { color: #c0392b; }
+  .good { color: #27ae60; }
+  .neutral { color: #f39c12; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13px; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: center; }
+  th { background: #f5f5f5; font-weight: 600; color: #333; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .summary-box { background: #f8f4e8; border-left: 4px solid #e67e22; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .danger-box { background: #fde8e8; border-left: 4px solid #c0392b; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .highlight-box { background: #e8f4f8; border-left: 4px solid #2980b9; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .verdict { text-align: center; font-size: 20px; font-weight: bold; padding: 20px; margin: 20px 0; border-radius: 8px; }
+  .verdict-ok { background: #f0f8f0; color: #27ae60; border: 2px solid #27ae60; }
+  .verdict-caution { background: #fef8e8; color: #e67e22; border: 2px solid #e67e22; }
+  .verdict-bad { background: #fde8e8; color: #c0392b; border: 2px solid #c0392b; }
+  .score-note { font-size: 13px; color: #666; background: #fafafa; border: 1px dashed #ccc; padding: 8px 12px; margin: 10px 0; }
+  .history-table td:first-child { white-space: nowrap; }
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .fwd-s { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+  .fwd-a { background: #f1f8e9; color: #558b2f; border: 1px solid #7cb342; }
+  .fwd-b { background: #fffde7; color: #f9a825; border: 1px solid #fdd835; }
+  .fwd-c { background: #fff3e0; color: #e65100; border: 1px solid #fb8c00; }
+  .fwd-d { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+  .rating-buy { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+  .rating-outperform { background: #f1f8e9; color: #558b2f; border: 1px solid #7cb342; }
+  .rating-neutral { background: #eeeeee; color: #616161; border: 1px solid #bbbbbb; }
+  .rating-underperform { background: #fff3e0; color: #e65100; border: 1px solid #fb8c00; }
+  .rating-sell { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+  .track-card td { text-align: left; }
+  .track-card td:first-child { width: 34%; font-weight: 600; background: #f5f5f5; }
+  .rating-card { text-align: center; font-size: 17px; font-weight: bold; padding: 16px; margin: 14px 0; border-radius: 8px; background: #fafafa; border: 1px solid #e0e0e0; }
+  .footer { text-align: center; color: #999; font-size: 11px; margin-top: 40px; padding: 20px 0; border-top: 1px solid #eee; }
+  ul, ol { padding-left: 20px; margin: 8px 0; font-size: 13px; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="report-wrap">
+
+<h1>中航重机（600765）财务分析报告</h1>
+<p class="subtitle">基于 L1（财务三表）+ L2（关键指标+排雷）+ L3（估值）+ L4（杜邦分析）+ L5（行业分类）+ L6（综合实战）框架</p>
+<p class="meta">分析日期：2026-12-19 | 数据来源：FY2025 年报 + 2026Q3 季报 + 东方财富/腾讯行情（股价截至 2026-12-18）</p>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="summary">总结论</button>
+  <button class="tab-btn" data-tab="l1">L1 三张报表</button>
+  <button class="tab-btn" data-tab="l2">L2 关键指标+排雷</button>
+  <button class="tab-btn" data-tab="l3">L3 估值</button>
+  <button class="tab-btn" data-tab="l4">L4 杜邦分析</button>
+  <button class="tab-btn" data-tab="l5">L5 行业分类</button>
+  <button class="tab-btn" data-tab="l6">L6 综合实战</button>
+</div>
+
+<div class="tab-content active" id="tab-summary"><div class="tab-inner">
+
+<!-- TRACK fwd=C rating=Underperform node=2026年报扣非转正 -->
+
+<h2>三轨摘要</h2>
+<table class="track-card">
+  <tr><td>框架类型</td><td>成长/品质型（非周期股评分体系，赔率用预期总回报口径；与 L5 分类一致）</td></tr>
+  <tr><td>财务品质分</td><td>21/100（不及格）</td></tr>
+  <tr><td>前瞻档位</td><td><span class="badge fwd-c">C</span> 方向确定不利但未完全定价：2026Q3 单季扣非转亏、TTM 扣非仅 0.04 亿；PB 1.13x 已处 10 年 0.2% 分位，部分风险已定价</td></tr>
+  <tr><td>投资评级</td><td><span class="badge rating-underperform">Underperform</span></td></tr>
+  <tr><td>一句话结论</td><td>当前 Underperform：PB 1.13x（10 年 0.2% 分位）与国资背景提供底部缓冲，但 ROE 4.32%、FY2025 CFO -11.67 亿、2026Q3 单季扣非转亏，盈利覆盖尚未修复；若 2026 年报扣非转正且 CFO 转正可上调至 Neutral，若扣非 &lt; 0.5 亿或 CFO 再低于 -10 亿则下调至 Sell。</td></tr>
+</table>
+
+<h2>一、公司基本画像</h2>
+<table>
+  <tr><th style="width:30%">项目</th><th>内容</th></tr>
+  <tr><td>公司名称</td><td>中航重机股份有限公司</td></tr>
+  <tr><td>股票代码</td><td>600765.SH</td></tr>
+  <tr><td>所属行业</td><td>航空装备（航空锻铸 / 液压环控 / 散热器）</td></tr>
+  <tr><td>行业地位</td><td>中国航空工业集团旗下航空锻造龙头，军机与航发大型锻件核心供应商；液压环控（散热器、液压产品）高毛利业务</td></tr>
+  <tr><td>FY 营收</td><td>101.15 亿元（2025 年，同比 -2.32%）</td></tr>
+  <tr><td>归母净利润</td><td>6.09 亿元（2025 年，同比 -4.83%；扣非 4.96 亿元，同比 -13.72%）</td></tr>
+  <tr><td>经营现金流</td><td>-11.67 亿元（2025 年；2024 年 -0.79 亿元）</td></tr>
+  <tr><td>总资产</td><td>311.45 亿元（2026Q3 末；2025 年末 311.07 亿元）</td></tr>
+  <tr><td>归母净资产</td><td>146.57 亿元（2026Q3 末；2025 年末 141.74 亿元）</td></tr>
+  <tr><td>ROE</td><td>4.32%（2025 年加权；2024 年 5.49%、2023 年 9.67%；2026Q3 累计 2.61%）</td></tr>
+</table>
+
+<p style="font-size:13px;color:#666;"><strong>行业类型标注：</strong>非周期股（成长型 — 军工航空锻造 / 液压环控），采用<strong>非周期股评分体系</strong>。军品采购节奏带来阶段性波动，但长期需求来自国防装备列装、航发国产化与民航国产替代，不属于宏观商品周期行业。</p>
+
+<p class="score-note"><strong>评分口径说明：</strong><span>采用非周期股评分体系；首次分析，无历史版本。</span></p>
+
+<h2>综合评分（百分制）</h2>
+<table>
+  <tr><th style="width:28%">维度</th><th style="width:10%">得分</th><th>说明</th></tr>
+  <tr><td>ROE（15分）</td><td class="bad">0/15</td><td style="text-align:left">2025 年加权 ROE 4.32%，&lt;5%（2023 年 9.67%→2024 年 5.49%→2025 年 4.32%，持续下行）</td></tr>
+  <tr><td>杜邦驱动质量（5分）</td><td class="neutral">3/5</td><td style="text-align:left">均衡偏重资产：归母净利率 6.02%、资产周转率 0.33、权益乘数 2.19；低 ROE 来自净利率与周转双低，非高杠杆驱动</td></tr>
+  <tr><td>利润含金量 CFO/净利（15分）</td><td class="bad">0/15</td><td style="text-align:left">2025 年 CFO -11.67 亿元，CFO/归母净利 -1.92，&lt;0.5（2024 年 -0.12，连续两年为负）</td></tr>
+  <tr><td>营收增长（10分）</td><td class="bad">0/10</td><td style="text-align:left">2025 年 -2.32%，&lt;0%；2026 前三季度 -11.56%，降幅扩大</td></tr>
+  <tr><td>利润增长（10分）</td><td class="bad">0/10</td><td style="text-align:left">2025 年归母净利 -4.83%、扣非 -13.72%；2026 前三季度归母 -39.15%、扣非 -91.92%</td></tr>
+  <tr><td>负债率（10分）</td><td class="neutral">7/10</td><td style="text-align:left">2025 年末 48.03%（&lt;55%）；2026Q3 末 46.31%，财务结构可控</td></tr>
+  <tr><td>短期偿债（10分）</td><td class="neutral">7/10</td><td style="text-align:left">2026Q3 末货币资金 31.63 亿元，短期有息负债约 26.06 亿元（短借 19.41+一年内到期 6.65），覆盖率约 1.21，基本覆盖；2025 年末覆盖约 1.20</td></tr>
+  <tr><td>毛利率水平与趋势（10分）</td><td class="bad">4/10</td><td style="text-align:left">2025 年毛利率 27.96%（≥15%），但 2023 年 31.20%→2024 年 23.69%→2025 年 27.96% 波动，2026Q3 回落至 23.89%（同比 -4.43pct），趋势不稳</td></tr>
+  <tr><td>估值（PE vs 合理区间，10分）</td><td class="bad">0/10</td><td style="text-align:left">PE(TTM) 44.87x，ROE&lt;10% 对应合理 PE&lt;10x，严重偏高；PB 1.13x 处 10 年 0.2% 分位为唯一估值缓冲</td></tr>
+  <tr><td>FCF（5分）</td><td class="bad">0/5</td><td style="text-align:left">2025 年 FCF -20.01 亿元，2024 年 -10.94 亿元、2023 年 -4.93 亿元，连续三年为负</td></tr>
+  <tr style="font-weight:bold;background:#e8e8e8"><td>总分</td><td style="font-size:16px">21/100</td><td style="text-align:left">不及格：盈利、现金流、增长与 FCF 全面偏弱，仅负债率与 PB 底部提供有限支撑</td></tr>
+</table>
+
+<div class="verdict verdict-bad">不及格（21/100分）</div>
+
+<!-- 评分沿革：由sync脚本从 scores.json 注入，生成时保留此注释不动 -->
+<h2 style="margin-top:16px">评分沿革</h2>
+<style>.history-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px}.history-table th,.history-table td{border:1px solid #ddd;padding:6px 8px;text-align:center}.history-table th{background:#f0f0f0;font-weight:bold}.history-table td.good{color:#27ae60}.history-table td.neutral{color:#e67e22}.history-table td.bad{color:#c0392b}</style><table class="history-table">
+  <tr><th>日期</th><th>评分</th><th>评分体系</th><th>变化原因</th></tr>
+  <tr><td>2026-12-19</td><td class="bad" style="font-weight:bold">21/100</td><td>成长性</td><td style="text-align:left">采用非周期股评分体系；首次分析，无历史版本。</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>综合诊断：</strong>中航重机是国内航空锻造龙头，技术、型号认证与航空工业体系配套构成较高壁垒，液压环控业务毛利率约 40% 是结构亮点。但 2025 年以来军品订单节奏与审价压力叠加，公司呈现"收入下滑、扣非更弱、现金流大幅流出"的组合：FY2025 CFO -11.67 亿元、FCF -20.01 亿元；2026Q3 单季扣非转亏，前三季度扣非仅 0.43 亿元（-91.92%），归母利润主要靠 3.25 亿元投资收益支撑。PB 1.13x 已处 10 年 0.2% 分位，但盈利与现金流的覆盖尚未修复，当前评级 Underperform。<br><br>
+  <strong>核心优势：</strong>① 航空锻造细分龙头，军机/航发大型锻件核心供应商，型号认证与大型模锻设备构成技术与规模壁垒；② 液压环控 2025 年毛利率 39.85%，收入 18.87 亿元（+2.35%），提供高毛利缓冲；③ 资产负债率 46.31%，商誉仅 0.69 亿元，货币资金 31.63 亿元，无重大偿债风险；④ PB 1.13x 处 10 年 0.2% 分位，控股股东中国贵州航空工业(集团)与中航工业集团合计持股 32.60%，国资背景提供底部支撑。<br><br>
+  <strong>核心风险：</strong>① 盈利覆盖弱：2025 年 ROE 4.32%、CFO/归母净利 -1.92；2026 前三季度扣非 0.43 亿元（-91.92%），Q3 单季扣非亏损 0.73 亿元；② 营运资本占用高：2026Q3 末应收账款 110.57 亿+应收票据 15.00 亿+存货 62.30 亿，合计 187.87 亿元，占总资产 60.3%；③ 现金流与分红承压：2025 年 CFO -11.67 亿元、FCF -20.01 亿元；2025 年度分红骤降至 10 派 0.0843 元（派现率约 2.1%）；④ 军品需求与审价节奏不确定，2026Q3 毛利率回落至 23.89%，若订单与价格继续下探，净资产与 PB 底部可能被下修侵蚀。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l1"><div class="tab-inner">
+
+<h2>二、核心财务数据</h2>
+
+<h3>2.1 利润表</h3>
+<table>
+  <tr><th>指标</th><th>FY2025</th><th>FY2024</th><th>同比</th><th>评价</th></tr>
+  <tr><td>营业收入</td><td>101.15 亿元</td><td>103.55 亿元</td><td class="bad">-2.32%</td><td>军品需求偏弱</td></tr>
+  <tr><td>归母净利润</td><td>6.09 亿元</td><td>6.40 亿元</td><td class="bad">-4.83%</td><td>盈利承压</td></tr>
+  <tr><td>扣非净利润</td><td>4.96 亿元</td><td>5.74 亿元</td><td class="bad">-13.72%</td><td>主业更弱</td></tr>
+  <tr><td>毛利率</td><td>27.96%</td><td>23.69%</td><td class="good">+4.27pct</td><td>成本改善但趋势不稳</td></tr>
+  <tr><td>归母净利率</td><td>6.02%</td><td>6.18%</td><td class="bad">-0.16pct</td><td>低位</td></tr>
+  <tr><td>期间费用率</td><td>17.49%</td><td>16.79%</td><td class="bad">+0.70pct</td><td>费用刚性</td></tr>
+  <tr><td>Q4 单季营收</td><td>23.38 亿元</td><td>20.31 亿元</td><td class="good">+15.1%</td><td>年末交付回升</td></tr>
+  <tr><td>Q4 单季归母净利</td><td>-0.07 亿元</td><td>-3.82 亿元</td><td class="good">亏损收窄</td><td>Q4 仍为亏损</td></tr>
+  <tr><td>2026Q3 营业收入</td><td>68.78 亿元</td><td>77.76 亿元</td><td class="bad">-11.56%</td><td>降幅扩大</td></tr>
+  <tr><td>2026Q3 归母净利</td><td>3.75 亿元</td><td>6.16 亿元</td><td class="bad">-39.15%</td><td>含 3.25 亿投资收益</td></tr>
+  <tr><td>2026Q3 扣非净利</td><td>0.43 亿元</td><td>5.34 亿元</td><td class="bad">-91.92%</td><td>主业近乎盈亏平衡</td></tr>
+  <tr><td>2026Q3 毛利率</td><td>23.89%</td><td>28.32%</td><td class="bad">-4.43pct</td><td>明显回落</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>利润表解读：</strong>FY2025 营收 -2.32%、归母净利 -4.83%，扣非 -13.72% 差于归母，非经常性损益与减值处理对利润形成支撑/扰动；毛利率由 23.69% 修复至 27.96%，但期间费用率升至 17.49%，资产减值 1.27 亿元+信用减值 1.10 亿元侵蚀利润，Q4 单季仍亏损 0.07 亿元。2026 前三季度压力加大：营收 -11.56%、归母 -39.15%，扣非仅 0.43 亿元（-91.92%），投资收益 3.25 亿元占归母净利 86.7%；Q3 单季营收约 17.10 亿元（同比约 -15.6%）、归母 -0.69 亿元、扣非 -0.73 亿元，主业已转亏。
+</div>
+
+<h3>2.2 资产负债表</h3>
+<table>
+  <tr><th>科目</th><th>2026Q3 末（2025 年末）</th><th>评价</th></tr>
+  <tr><td>货币资金</td><td>31.63 亿元（35.74 亿元）</td><td>较年初 -11.5%，覆盖短债偏紧</td></tr>
+  <tr><td>应收账款</td><td>110.57 亿元（95.94 亿元）</td><td>较年初 +15.2%，回款偏慢</td></tr>
+  <tr><td>应收票据</td><td>15.00 亿元（24.87 亿元）</td><td>票据减少，回款结构变化</td></tr>
+  <tr><td>存货</td><td>62.30 亿元（58.73 亿元）</td><td>较年初 +6.1%，备货/交付节奏</td></tr>
+  <tr><td>短期借款</td><td>19.41 亿元（17.02 亿元）</td><td>上升</td></tr>
+  <tr><td>长期借款</td><td>12.99 亿元（9.46 亿元）</td><td>上升</td></tr>
+  <tr><td>一年内到期非流动负债</td><td>6.65 亿元（12.81 亿元）</td><td>下降</td></tr>
+  <tr><td>资产负债率</td><td>46.31%（48.03%）</td><td>可控</td></tr>
+  <tr><td>归母净资产</td><td>146.57 亿元（141.74 亿元）</td><td>小幅增长</td></tr>
+  <tr><td>总资产</td><td>311.45 亿元（311.07 亿元）</td><td>基本持平</td></tr>
+  <tr><td>商誉</td><td>0.69 亿元（0.69 亿元）</td><td>商誉风险低</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>资产负债表解读：</strong>2026Q3 末总资产 311.45 亿元、总负债 144.25 亿元，资产负债率 46.31%，较 2025 年末下降 1.72pct，杠杆水平可控；归母净资产 146.57 亿元，对应每股净资产约 9.44 元。主要问题在资产质量与流动性结构：应收账款 110.57 亿元（较年初 +15.2%）、应收票据 15.00 亿元、存货 62.30 亿元，三项合计 187.87 亿元，占总资产 60.3%（2025 年末 57.7%）；货币资金 31.63 亿元，较年初减少 4.11 亿元。有息负债合计约 39.05 亿元（短借 19.41+长借 12.99+一年内到期 6.65），净债务约 7.42 亿元，偿债压力尚可控，但营运资本占用与潜在减值压力显著。
+</div>
+
+<h3>2.3 现金流量表</h3>
+<table>
+  <tr><th>指标</th><th>FY2025</th><th>FY2024</th><th>评价</th></tr>
+  <tr><td>CFO</td><td>-11.67 亿元</td><td>-0.79 亿元</td><td class="bad">大幅恶化</td></tr>
+  <tr><td>CFI</td><td>-8.48 亿元</td><td>-10.07 亿元</td><td>资本开支略降</td></tr>
+  <tr><td>CFF</td><td>+1.53 亿元</td><td>+9.50 亿元</td><td>融资净流入收窄</td></tr>
+  <tr><td>CFO/归母净利</td><td>-1.92</td><td>-0.12</td><td class="bad">现金含量差</td></tr>
+  <tr><td>FCF（CFO-资本开支）</td><td>-20.01 亿元</td><td>-10.94 亿元</td><td class="bad">持续为负</td></tr>
+  <tr><td>2026 前三季度 CFO</td><td>-0.11 亿元</td><td>-9.13 亿元（2025 同期）</td><td class="good">同比改善约 9.02 亿元</td></tr>
+  <tr><td>2026 前三季度 FCF</td><td>-5.02 亿元</td><td>-13.64 亿元（2025 同期）</td><td>仍为负，但收窄</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>现金流解读：</strong>2025 年 CFO -11.67 亿元，较 2024 年 -0.79 亿元大幅恶化，主要受应收增加 17.25 亿元、存货增加 8.96 亿元及应付减少 2.13 亿元拖累；资本开支 8.34 亿元，FCF -20.01 亿元，连续三年为负（2023 -4.93 亿、2024 -10.94 亿）。2026 前三季度 CFO 改善至 -0.11 亿元（同比 +9.02 亿元），销售回款增加、税费与采购付现改善，但资本开支 4.91 亿元使 FCF 仍为 -5.02 亿元；经营现金流能否在全年转正，是盈利质量修复的核心验证点。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l2"><div class="tab-inner">
+
+<h2>三、关键指标与排雷（L2框架）</h2>
+
+<h3>3.1 关键盈利指标</h3>
+<table>
+  <tr><th>指标</th><th>本期（FY2025）</th><th>好公司标准</th><th>评价</th></tr>
+  <tr><td>ROE</td><td>4.32%（加权）</td><td>&gt;15%</td><td class="bad">低</td></tr>
+  <tr><td>毛利率</td><td>27.96%</td><td>≥30% 且稳定</td><td class="neutral">中低且趋势不稳</td></tr>
+  <tr><td>归母净利率</td><td>6.02%</td><td>&gt;10%</td><td class="bad">低</td></tr>
+  <tr><td>营收增长</td><td>-2.32%</td><td>&gt;10%</td><td class="bad">负增长</td></tr>
+  <tr><td>利润增长</td><td>-4.83%（归母）</td><td>&gt;15%</td><td class="bad">负增长</td></tr>
+  <tr><td>CFO/归母净利</td><td>-1.92</td><td>&gt;1</td><td class="bad">差</td></tr>
+  <tr><td>资产负债率</td><td>48.03%</td><td>&lt;50%</td><td class="good">达标</td></tr>
+  <tr><td>分红率</td><td>约 2.1%（2025 年度）</td><td>&gt;30%</td><td class="bad">极低（2026 中期恢复派现 0.89 亿元，派现率约 20%）</td></tr>
+</table>
+<p style="font-size:12px;color:#999;">注：2026 前三季度 ROE 2.61%、毛利率 23.89%、归母净利 3.75 亿元（-39.15%）、扣非 0.43 亿元（-91.92%），最新边际数据弱于 FY2025。</p>
+
+<h3>3.2 分业务分析</h3>
+<table>
+  <tr><th>业务板块</th><th>营收（FY2025）</th><th>占比</th><th>同比</th><th>毛利率</th><th>评价</th></tr>
+  <tr><td>锻铸行业</td><td>80.64 亿元</td><td>79.73%</td><td class="bad">-2.46%</td><td>25.12%</td><td>基本盘；毛利率同比 +5.73pct</td></tr>
+  <tr><td>液压环控行业</td><td>18.87 亿元</td><td>18.65%</td><td class="good">+2.35%</td><td>39.85%</td><td>高毛利、稳增</td></tr>
+  <tr><td>其他</td><td>1.64 亿元</td><td>1.62%</td><td class="bad">-32.55%</td><td>30.46%</td><td>占比小</td></tr>
+  <tr style="font-weight:bold;"><td>合计</td><td>101.15 亿元</td><td>100%</td><td>-2.32%</td><td>27.96%</td><td>锻铸承压、液压环控托底</td></tr>
+</table>
+
+<h3>3.3 排雷清单</h3>
+<table>
+  <tr><th>风险项</th><th>严重程度</th><th>依据</th></tr>
+  <tr><td>经营现金流连续为负</td><td class="bad">红（高）</td><td>FY2025 CFO -11.67 亿元，CFO/归母净利 -1.92；应收增加 17.25 亿元、存货增加 8.96 亿元、应付减少 2.13 亿元</td></tr>
+  <tr><td>应收与存货占用高</td><td class="bad">红（高）</td><td>2026Q3 末应收账款 110.57 亿+应收票据 15.00 亿+存货 62.30 亿=187.87 亿元，占总资产 60.3%（2025 年末 57.7%）</td></tr>
+  <tr><td>扣非盈利骤降、依赖投资收益</td><td class="bad">红（高）</td><td>2026 前三季度扣非 0.43 亿元（-91.92%），投资收益 3.25 亿元占归母净利 86.7%；Q3 单季扣非亏损 0.73 亿元</td></tr>
+  <tr><td>2025 年度分红骤降</td><td class="neutral">黄（中）</td><td>2025 年度 10 派 0.0843 元，派现率约 2.1%（2024 年度约 30%）；2026 中期恢复 10 派 0.5714 元</td></tr>
+  <tr><td>有息负债上升、净债务出现</td><td class="neutral">黄（中）</td><td>2026Q3 末短借 19.41 亿+长借 12.99 亿+一年内到期 6.65 亿=39.05 亿元，货币资金 31.63 亿元，净债务约 7.42 亿元</td></tr>
+  <tr><td>毛利率回落</td><td class="neutral">黄（中）</td><td>2026Q3 毛利率 23.89%，同比 -4.43pct，较 2025 年 27.96% 回落</td></tr>
+  <tr><td>减值与信用风险</td><td class="neutral">黄（中）</td><td>2025 年资产减值 1.27 亿元+信用减值 1.10 亿元；应收账款与存货规模大，后续仍有计提压力</td></tr>
+  <tr><td>客户与关联交易集中</td><td class="neutral">黄（中）</td><td>深度配套航空工业体系，关联销售/采购占比较高；前五大客户占比精确数据待补充</td></tr>
+</table>
+
+<h3>正面信号</h3>
+<table>
+  <tr><th>正面项</th><th>依据</th></tr>
+  <tr><td>杠杆可控、商誉低</td><td>资产负债率 46.31%，商誉仅 0.69 亿元，无重大并购减值包袱</td></tr>
+  <tr><td>液压环控高毛利稳定</td><td>2025 年液压环控收入 18.87 亿元（+2.35%），毛利率 39.85%，散热器与液压产品构成差异化优势</td></tr>
+  <tr><td>经营现金流边际改善</td><td>2026 前三季度 CFO -0.11 亿元，同比改善约 9.02 亿元，回款与税费付现改善</td></tr>
+  <tr><td>PB 历史底部+国资背景</td><td>PB 1.13x 处 10 年 0.2% 分位；中国贵州航空工业(集团)与中航工业集团合计持股 32.60%</td></tr>
+  <tr><td>中期分红恢复</td><td>2026 中期 10 派 0.5714 元，派现约 0.89 亿元（占 H1 归母净利约 20%），较 2025 年度明显恢复</td></tr>
+</table>
+
+</div></div>
+
+<div class="tab-content" id="tab-l3"><div class="tab-inner">
+
+<h2>四、估值分析（L3框架）</h2>
+
+<h3>4.1 当前估值</h3>
+<table>
+  <tr><th>指标</th><th>当前值</th><th>历史分位</th><th>行业均值/可比中位</th></tr>
+  <tr><td>股价</td><td>10.63 元（2026-12-18）</td><td>—</td><td>—</td></tr>
+  <tr><td>总市值</td><td>165.03 亿元</td><td>—</td><td>—</td></tr>
+  <tr><td>PE(TTM)</td><td>44.87x</td><td>10 年 65.7%</td><td>31.4x（3 家可比中位）</td></tr>
+  <tr><td>PE(TTM 扣非)</td><td>约 3,759x（TTM 扣非仅 0.04 亿元）</td><td>失真</td><td>—</td></tr>
+  <tr><td>PE(2026E)</td><td>数据待补充（无券商一致预期；9M 年化 EPS 约 0.32 元对应约 33x，仅供参考）</td><td>—</td><td>—</td></tr>
+  <tr><td>PB</td><td>1.13x</td><td>10 年 0.2%</td><td>1.64x（3 家可比中位）</td></tr>
+  <tr><td>PS(TTM)</td><td>1.79x</td><td>10 年 28.2%</td><td>3.0x（3 家可比中位）</td></tr>
+  <tr><td>PCF(TTM)</td><td>-62.27x（经营现金流为负，失真）</td><td>—</td><td>—</td></tr>
+  <tr><td>股息率</td><td>近 12 个月约 0.62%（2025 年度 0.08%+2026 中期 0.54%）</td><td>—</td><td>—</td></tr>
+</table>
+
+<h3>4.2 估值区间</h3>
+<p style="font-size:13px;font-weight:bold;">PE Band（非周期股主口径；基于 FY2025 EPS 0.39 元；ROE 4.32% 对应合理 PE&lt;10x）</p>
+<table>
+  <tr><th>情景</th><th>估值</th><th>对应说明</th></tr>
+  <tr><td>悲观</td><td>8x × 0.39 = 3.12 元</td><td>ROE&lt;10% 合理区间下沿</td></tr>
+  <tr><td>保守</td><td>10x × 0.39 = 3.90 元</td><td>ROE&lt;10% 合理 PE 上限</td></tr>
+  <tr><td>中性</td><td>15x × 0.39 = 5.85 元</td><td>给予盈利修复溢价</td></tr>
+  <tr><td>券商目标</td><td>数据待补充</td><td>无券商一致预期</td></tr>
+  <tr><td>当前价</td><td>10.63 元</td><td>PE_LAR 27.1x、PE_TTM 44.9x，隐含恢复预期</td></tr>
+  <tr><td>历史高位</td><td>60x × 0.39 = 23.40 元</td><td>近 10 年 PE_TTM 最高 144.5x</td></tr>
+</table>
+<p style="font-size:12px;color:#999;">PE Band 以 2025 EPS 0.39 元为基数；公司盈利处于低谷，2026 前三季度扣非仅 0.43 亿元，PE 分母严重失真，仅作估值参照，不宜单独作为买卖依据。</p>
+
+<p style="font-size:13px;font-weight:bold;">PB Band（补充口径；周期/重资产底部更有效的定价锚）</p>
+<table>
+  <tr><th>情景</th><th>估值</th><th>对应说明</th></tr>
+  <tr><td>PB 最大值</td><td>5.82x</td><td>近 10 年最高</td></tr>
+  <tr><td>80% 分位</td><td>3.52x</td><td>偏高区间</td></tr>
+  <tr><td>50% 分位</td><td>2.11x</td><td>中位水平</td></tr>
+  <tr><td>20% 分位</td><td>1.60x</td><td>偏低区间</td></tr>
+  <tr><td>PB 最小值</td><td>1.08x</td><td>近 10 年最低</td></tr>
+  <tr><td>当前 PB</td><td>1.13x</td><td>10 年 0.2% 分位（5 年 0.3%），底部区间（&lt;30% 分位）</td></tr>
+</table>
+<p style="font-size:13px;"><strong>历史 PE 区间（10 年）：</strong>最大 144.46x / 80% 分位 51.59x / 50% 分位 37.29x / 20% 分位 23.18x / 最小 14.89x；当前 PE(TTM) 44.87x（65.7% 分位）。PE_LAR 27.11x 处 10 年 24.4% 分位。周期/成长底部 PE_TTM 与 PE_LAR 分化明显，需结合 PB 与扣非盈利修复判断。</p>
+
+<h3>4.3 估值总结</h3>
+<div class="highlight-box">
+  <strong>估值判断：</strong>估值呈"PB 历史底部、PE 分母失真偏高"的分化。PE(TTM) 44.87x 处于 10 年 65.7% 分位，以 ROE 4.32% 对应合理 PE&lt;10x 看明显偏贵；但 PB 1.13x 仅略高于 10 年最低 1.08x，处于 0.2% 分位，市场已按盈利低谷定价。对重资产航空锻造企业，PB 提供一定下限，但低 PB 不等于便宜：若 2026-2027 年扣非盈利与经营现金流不能修复，净资产减值可能继续侵蚀 PB 底部。当前估值中性偏谨慎，PB 底部不足以构成买入信号，需等待扣非转正与 CFO 改善。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l4"><div class="tab-inner">
+
+<h2>五、杜邦分析（L4框架）</h2>
+
+<h3>5.1 杜邦拆解</h3>
+<table>
+  <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>判断</th></tr>
+  <tr><td>归母净利率</td><td>11.56%</td><td>6.18%</td><td>6.02%</td><td class="bad">大幅下滑</td></tr>
+  <tr><td>总资产周转率</td><td>0.48</td><td>0.36</td><td>0.33</td><td class="bad">持续下降</td></tr>
+  <tr><td>权益乘数</td><td>2.36</td><td>2.17</td><td>2.19</td><td>基本稳定</td></tr>
+  <tr><td>ROE（加权）</td><td>9.67%</td><td>5.49%</td><td>4.32%</td><td class="bad">连续下行</td></tr>
+  <tr><td>去杠杆 ROA（净利率×周转率）</td><td>5.53%</td><td>2.22%</td><td>1.98%</td><td class="bad">基础回报低</td></tr>
+  <tr><td>每 1 元总资产产生归母净利</td><td>0.048 元</td><td>0.021 元</td><td>0.020 元</td><td class="bad">资产回报效率弱</td></tr>
+</table>
+
+<h3>5.2 赚钱模式判断</h3>
+<div class="highlight-box">
+  <strong>赚钱模式：</strong>均衡偏重资产型，当前属于"低净利率 + 低周转"的弱势均衡，而非高杠杆驱动。2025 年权益乘数 2.19x（资产负债率 48.03%），杠杆水平稳定且不高；ROE 从 2023 年 9.67% 降至 4.32%，主要拖累来自归母净利率（11.56%→6.02%）和资产周转率（0.48→0.33），去杠杆 ROA 从 5.53% 降至 1.98%，说明即便不看杠杆，资产本身的盈利效率也在明显弱化。重资产、长周期、高应收/存货占用是其经营特征，盈利修复需要订单利用率回升与营运资本周转改善。
+</div>
+
+<h3>5.3 核心结论</h3>
+<div class="summary-box">
+  <strong>杜邦结论：</strong>ROE 下行的核心不是杠杆，而是净利率与周转率双降：2023→2025 年归母净利率由 11.56% 降至 6.02%、资产周转率由 0.48 降至 0.33，权益乘数稳定在 2.2x 左右。2026 前三季度扣非净利仅 0.43 亿元、单季 Q3 亏损，ROA 进一步走弱；资产回报效率低，且应收+存货占总资产 60.3%，营运资本占用是周转率低迷的关键。趋势不健康，需看到净利率与周转率同步企稳，ROE 才可能恢复至 8%-10% 的合理区间。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l5"><div class="tab-inner">
+
+<h2>六、行业分类（L5框架）</h2>
+
+<h3>6.1 行业类型判断</h3>
+<div class="summary-box">
+  <strong>行业类型：</strong>非周期股（成长型 — 军工航空锻造 / 液压环控）。需求来自国防装备列装、航发国产化与民航国产替代，长期成长趋势明确；2024-2026 年业绩下滑属于军品采购节奏与审价调整，而非典型宏观商品周期。按行业分类清单归入非周期股，采用<strong>非周期股评分体系</strong>（赔率用预期总回报口径），与总结论一致。
+</div>
+
+<h3>6.2 集中度与壁垒</h3>
+<table>
+  <tr><th>维度</th><th>判断</th><th>依据</th></tr>
+  <tr><td>市场格局</td><td>高度集中（细分龙头）</td><td>国内航空锻造 CR3 估计 &gt;60%（精确份额数据待补充）；中航重机为军机/航发大型锻件核心供应商，旗下宏远、安大、景航等形成锻铸平台</td></tr>
+  <tr><td>核心壁垒</td><td>技术+认证+规模+体系渠道</td><td>军工型号认证周期长、客户切换成本高；大型模锻压机等重资产投入大；深度配套航空工业体系</td></tr>
+  <tr><td>客户与股东</td><td>深度绑定</td><td>中国贵州航空工业(集团)持股 27.73% + 中国航空工业集团 4.87%，合计 32.60%，实控人为中航工业集团</td></tr>
+  <tr><td>产能周期</td><td>重资产扩张期</td><td>2023-2025 年资本开支 8.34-11.93 亿元/年；2026Q3 末固定资产 64.19 亿元、在建工程 6.92 亿元，折旧与产能利用率影响毛利率</td></tr>
+</table>
+
+<h3>6.3 生命周期与周期位置</h3>
+<div class="highlight-box">
+  <strong>生命周期 / 周期位置：</strong>生命周期处于成长期（军机换代、航发国产化、C919 国产化率提升），长期需求向上；但当前处于军品订单与审价调整的低谷期，2026 前三季度营收 -11.56%、扣非 -91.92%，属于阶段性经营压力而非行业衰退。非周期股不套用商品周期位置评分，但需密切跟踪军品订单恢复与审价节奏。
+</div>
+
+<h3>6.4 同行对比</h3>
+<table>
+  <tr><th>指标</th><th>中航重机</th><th>三角防务</th><th>航宇科技</th><th>派克新材</th><th>行业中位</th><th>评价</th></tr>
+  <tr><td>ROE（2025）</td><td>4.32%</td><td>6.60%</td><td>9.76%</td><td>5.61%</td><td>6.60%</td><td class="bad">低</td></tr>
+  <tr><td>毛利率（2025）</td><td>27.96%</td><td>39.79%</td><td>27.55%</td><td>15.76%</td><td>27.55%</td><td class="neutral">中</td></tr>
+  <tr><td>销售净利率（2025）</td><td>7.39%</td><td>24.46%</td><td>9.01%</td><td>7.12%</td><td>9.01%</td><td class="bad">低</td></tr>
+  <tr><td>资产负债率（2025）</td><td>48.03%</td><td>29.22%</td><td>59.25%</td><td>44.35%</td><td>44.35%</td><td class="neutral">中</td></tr>
+  <tr><td>营收增速（2025）</td><td>-2.32%</td><td>-0.07%</td><td>12.64%</td><td>10.28%</td><td>10.28%</td><td class="bad">低</td></tr>
+  <tr><td>PB（2026-12-18）</td><td>1.13x</td><td>1.41x</td><td>3.13x</td><td>1.64x</td><td>1.64x</td><td class="good">低（最低）</td></tr>
+  <tr><td>PE(TTM)</td><td>44.87x</td><td>198.91x</td><td>31.36x</td><td>26.74x</td><td>31.36x</td><td class="neutral">中高</td></tr>
+</table>
+<p style="font-size:12px;color:#999;">注：财务数据为 2025 年报口径，销售净利率=净利润/营收（含少数股东）；估值数据截至 2026-12-18；行业中位为三家可比公司中位数（不含本公司）。三角防务 PE_TTM 偏高受利润基数影响。</p>
+
+<div class="summary-box">
+  <strong>竞争位置：</strong>中航重机规模与毛利率居中，但 ROE、销售净利率、营收增速均处可比同行低位，仅 PB 1.13x 为三家最低；市场已按盈利低谷定价，估值折价能否修复取决于扣非盈利与现金流改善。液压环控 39.85% 的高毛利率是相对优势，但锻铸基本盘（占收入 79.7%）的盈利修复更关键。
+</div>
+
+<h3>6.5 估值方法匹配</h3>
+<div class="summary-box">
+  <strong>估值方法：</strong>成长型（军工高端制造）首选 PE/PEG，辅以 PB 与订单/产能验证。当前盈利低谷使 PE(TTM) 44.87x 偏高、PEG 为负，PE 分位 65.7% 与 PB 分位 0.2% 严重背离；市场实际以 PB 底部定价。估值方法部分失效，需同时观察扣非利润与 PB 分位，不能仅凭单一口径判断便宜或贵。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l6"><div class="tab-inner">
+
+<h2>七、综合实战（L6框架）</h2>
+
+<h3>7.1 六步法总结</h3>
+<div class="summary-box">
+  Step 1 - 行业定位：非周期成长型（军工航空锻造/液压环控），航空锻造细分高度集中，壁垒为技术、型号认证、规模与体系配套<br>
+  Step 2 - 财务体检：ROE 4.32%，均衡偏重资产型，归母净利率与周转率双降；CFO/归母净利 -1.92，FCF -20.01 亿元，现金质量差<br>
+  Step 3 - 估值判断：PE(TTM) 44.87x（10 年 65.7% 分位）偏贵，PB 1.13x（10 年 0.2% 分位）历史底部；盈利低谷导致 PE 失真<br>
+  Step 4 - 风险排查：2026Q3 单季扣非转亏、扣非依赖投资收益；应收+存货占总资产 60.3%；2025 年度分红骤降；军品需求与审价不确定性<br>
+  Step 5 - 结论：好行业（✓）、好公司（✗）、好价格（PB 低但 PE 高，✗）；当前财务品质分 21/100，评级 Underperform<br>
+  Step 6 - 跟踪：2026 年报扣非能否转正、CFO 能否转正、2027Q1 订单与营收；若扣非 &lt;0.5 亿元或 CFO 再度 &lt;-10 亿元则下调 Sell
+</div>
+
+<h3>前瞻状态（三轨：前瞻档，定性不打分）</h3>
+<table>
+  <tr><th style="width:26%">字段</th><th>内容</th></tr>
+  <tr><td>前瞻档位</td><td><span class="badge fwd-c">C</span> 方向确定不利但未完全定价：2026Q3 单季扣非转亏、TTM 扣非仅 0.04 亿元；PB 1.13x 已处历史 0.2% 分位，部分风险已定价</td></tr>
+  <tr><td>风险方向与量级</td><td>负向 · 高</td></tr>
+  <tr><td>正向变量</td><td>军品订单恢复与航发/大飞机放量、液压环控高毛利、PB 历史底部与国资背景</td></tr>
+  <tr><td>覆盖程度</td><td>弱（盈利覆盖被侵蚀，仅剩 PB 与国资底）</td></tr>
+  <tr><td>验证节点</td><td>2026 年报扣非能否转正</td></tr>
+  <tr><td>升档条件</td><td>2027Q1 单季扣非 &gt;1 亿元且营收同比转正；2026 年报 CFO 转正</td></tr>
+  <tr><td>降档条件</td><td>2026 年报扣非 &lt;0.5 亿元，或 CFO &lt;-10 亿元；分红取消/大幅低于 2026 中期</td></tr>
+</table>
+<div class="highlight-box">
+  <strong>档位定义：</strong>S=前瞻有利且已被验证；A=前瞻有利、方向确定；B=悬置/中性但有覆盖；C=方向确定不利但未完全定价；D=风险已实质化、覆盖被突破。
+</div>
+
+<h3>投资评级（三轨：评级）</h3>
+<div class="rating-card">
+  <span class="badge rating-underperform">Underperform</span>
+  　矩阵落点：财务低（21/100） × 前瞻 C × 赔率中（概率加权预期总回报约 -2.5%，含股息）
+</div>
+<div class="summary-box">
+  <strong>为什么不是更高一档：</strong>财务分 21/100 远低于 60，前瞻 C 方向确定不利（2026Q3 单季扣非亏损 0.73 亿元、TTM 扣非仅 0.04 亿元）；即使 PB 1.13x 历史底部使概率加权预期总回报落在中性区间（约 -2.5%，含股息），也不满足更高评级条件。<br><br>
+  <strong>为什么不是 Sell：</strong>PB 1.13x（10 年 0.2% 分位）、货币资金 31.63 亿元、实控人中航工业集团、液压环控毛利率 39.85% 构成一定缓冲；但若降档条件触发，将下调至 Sell。<br><br>
+  <strong>上调条件：</strong>2027Q1 单季扣非 &gt;1 亿元且营收同比转正，同时 2026 年报 CFO 转正（财务分仍 &lt;60 时可上调至 Neutral）。<br><br>
+  <strong>下调条件：</strong>2026 年报扣非 &lt;0.5 亿元，或 CFO 再度 &lt;-10 亿元，或分红取消/大幅低于 2026 中期（下调至 Sell）。
+</div>
+
+<h3>7.2 好公司三要素检查</h3>
+<table>
+  <tr><th>要素</th><th>判断</th><th>依据</th></tr>
+  <tr><td>① 好行业</td><td class="good">✓</td><td>军工航空锻造长期需求来自军机换代、航发国产化与民航国产替代；细分格局集中，型号认证、技术与规模壁垒高</td></tr>
+  <tr><td>② 好公司</td><td class="bad">✗</td><td>ROE 4.32% 远低于 15%；CFO/归母净利 -1.92，FCF 连续三年为负；毛利率 2023 年 31.2% 降至 2025 年 28.0%、2026Q3 23.9%，趋势不稳</td></tr>
+  <tr><td>③ 好价格</td><td class="bad">✗</td><td>PB 1.13x 处 10 年 0.2% 分位，但 PE(TTM) 44.87x、PEG 为负，盈利口径不便宜；低 PB 需扣非盈利修复验证</td></tr>
+</table>
+
+<h3>7.3 风险评估</h3>
+<div class="danger-box">
+  ☐ 价值陷阱（低 PE+低增长+高负债）→ 未命中（PE 不低、资产负债率 46.31%）<br>
+  ☐ 周期陷阱（低 PE+周期顶点）→ 未命中（非商品周期顶点，PE_TTM 44.9x）<br>
+  ☐ 烧钱陷阱（高 PE+高增速+负现金流）→ 未命中（营收负增长，非高增速）；但"高 PE+负现金流+应收/存货高企"特征需警惕
+</div>
+
+<h4 style="font-size:14px;margin:16px 0 6px;">管理层与治理风险</h4>
+<table>
+  <tr><th>事项</th><th>判断</th><th>依据</th></tr>
+  <tr><td>管理层能力与履历</td><td class="neutral">一般</td><td>军工体系背景，战略聚焦航空锻造；但 2023 年高点后 2024-2026 盈利连续下台阶，成本控制与订单转化待验证</td></tr>
+  <tr><td>股权结构与利益一致性</td><td class="good">强</td><td>中国贵州航空工业(集团) 27.73% + 中航工业集团 4.87%，合计 32.60%，实控人中航工业集团；管理层持股比例低</td></tr>
+  <tr><td>关联交易/暴雷历史</td><td class="neutral">有但可控</td><td>深度配套航空工业体系，关联销售/采购占比较高，属军工体系常态；需关注关联定价与审价传导；无重大违规公开记录</td></tr>
+  <tr><td>资本配置记录</td><td class="neutral">一般偏谨慎</td><td>2023-2025 年资本开支 8.34-11.93 亿元/年，固定资产 64.19 亿元；2025 年度分红骤降至 10 派 0.0843 元（派现率约 2.1%），2026 中期恢复 10 派 0.5714 元</td></tr>
+  <tr><td>管理层增减持记录</td><td class="neutral">无</td><td>公开数据未见近一年董监高增减持记录；前两大股东 2026Q3 持股不变</td></tr>
+  <tr><td>CEO 交接/关键人员变动</td><td class="neutral">无公开风险信息</td><td>公开数据未见重大关键人员变动公告（如需投资决策请以公司公告为准）</td></tr>
+</table>
+
+<h4 style="font-size:14px;margin:16px 0 6px;">盈利可持续性</h4>
+<table>
+  <tr><th>维度</th><th>判断</th><th>依据</th></tr>
+  <tr><td>增长靠量还是靠价？</td><td class="bad">量价承压</td><td>2026Q3 单季营收约 17.10 亿元（同比约 -15.6%），营收连续下滑，军品交付节奏偏弱</td></tr>
+  <tr><td>涨价能否持续？</td><td class="neutral">不能/需观察</td><td>军品审价与批次定价存在降价压力，2026Q3 毛利率 23.89%（同比 -4.43pct）</td></tr>
+  <tr><td>非经常性/一次性利润占比</td><td class="bad">高</td><td>2026 前三季度投资收益 3.25 亿元，占归母净利 3.75 亿元的 86.7%；扣非仅 0.43 亿元，Q3 单季扣非亏损 0.73 亿元</td></tr>
+  <tr><td>大客户/大项目集中度</td><td class="bad">集中</td><td>核心客户为航空工业体系主机厂/研究所，前五大客户占比精确数据待补充</td></tr>
+  <tr><td>政策/监管依赖度</td><td class="bad">高</td><td>需求受国防预算、装备列装节奏与军品审价政策影响大</td></tr>
+</table>
+
+<h4 style="font-size:14px;margin:16px 0 6px;">关键变量敏感性</h4>
+<div class="summary-box">
+  变量 1：军品锻造订单与审价<br>
+  　乐观：订单恢复、2027 年营收 +10% → EPS 约 0.55 元<br>
+  　中性：营收持平 → EPS 约 0.35 元<br>
+  　悲观：营收 -10% → EPS 约 0.19 元<br><br>
+  变量 2：毛利率与减值<br>
+  　乐观：毛利率回到 28% 且减值下降 → 净利 +约 20%<br>
+  　中性：毛利率维持 24% 左右 → 净利持平<br>
+  　悲观：毛利率降至 20%+应收减值增加 → 净利 -30% 以上<br><br>
+  变量 3：经营现金流与应收账款<br>
+  　乐观：回款改善，CFO 转正且 &gt;10 亿元 → FCF 压力明显缓解<br>
+  　中性：CFO 小幅为正/持平 → 仍需依赖融资维持资本开支<br>
+  　悲观：CFO &lt;-10 亿元 → 分红与资本开支承压，净资产可能被减值侵蚀
+</div>
+
+<h3>7.4 前景展望</h3>
+<div class="summary-box">
+  <strong>正向驱动：</strong><br>
+  1. 军品订单与列装节奏恢复 — 军机换代、航发国产化带来大型锻件需求，订单恢复可修复产能利用率与毛利率<br>
+  2. 液压环控高毛利业务 — 2025 年收入 18.87 亿元（+2.35%）、毛利率 39.85%，散热器与液压产品提供结构性缓冲<br>
+  3. 民航国产化与十五五规划 — C919 等国产大飞机放量、十五五装备采购预期，打开中长期空间<br><br>
+  <strong>负向拖累：</strong><br>
+  1. 军品审价降价与订单推迟 — 2026Q3 营收 -15.6%、毛利率 23.89%，收入与盈利双重承压<br>
+  2. 应收与存货高占用 — 2026Q3 末三项合计 187.87 亿元、占总资产 60.3%，减值与资金占用压制 ROE 与现金流<br>
+  3. 高资本开支与分红收缩 — 2025 年 FCF -20.01 亿元，2025 年度派现率仅 2.1%，回报能力弱
+</div>
+
+<table>
+  <tr><th>情景</th><th>假设条件</th><th>EPS 预估（2027E）</th><th>PE 区间</th><th>预期回报</th></tr>
+  <tr><td style="font-weight:bold;">乐观（25%）</td><td style="text-align:left">军品订单恢复、审价压力缓解，营收恢复增长；归母净利约 8.5 亿元</td><td>0.55 元</td><td>25x</td><td class="good">13.75 元 / +29.4%</td></tr>
+  <tr><td style="font-weight:bold;">中性（50%）</td><td style="text-align:left">营收低位企稳、扣非修复至约 4.5 亿元；归母净利约 5.5 亿元</td><td>0.35 元</td><td>27x</td><td class="bad">9.45 元 / -11.1%</td></tr>
+  <tr><td style="font-weight:bold;">悲观（25%）</td><td style="text-align:left">需求继续下探、应收/存货减值增加；归母净利约 3.0 亿元</td><td>0.19 元</td><td>45x</td><td class="bad">8.55 元 / -19.6%</td></tr>
+</table>
+<p style="font-size:13px;"><strong>概率判断：</strong>中性 50%、乐观 25%、悲观 25%。概率加权预期回报约 -3.1%（未含股息）；加回近 12 个月股息率约 0.62%，预期总回报约 -2.5%。现价 10.63 元（2026-12-18），中性情景对应 2027E EPS 0.35 元 × 27x。</p>
+
+<h3>7.5 资金面信号</h3>
+<table>
+  <tr><th>维度</th><th>信号</th><th>解读</th></tr>
+  <tr><td>北向资金持股变动</td><td class="neutral">低配/持平</td><td>2026Q3 北向持股 332.9 万股，占流通股 0.21%，配置比例极低</td></tr>
+  <tr><td>机构持仓变动</td><td class="neutral">偏低</td><td>2026Q3 公募基金 4 只合计持股 2.17%，其中富国中证军工龙头 ETF 0.87%、兴全趋势 0.73%；增减数据待补充</td></tr>
+  <tr><td>融资余额变动</td><td class="bad">减少</td><td>2026-12-18 融资余额 8.57 亿元（占流通市值 5.19%），近 10 日融资净买入 -0.28 亿元；较 11 月中旬 9.82 亿元回落约 13%</td></tr>
+  <tr><td>大股东增减持</td><td class="neutral">无</td><td>中国贵州航空工业(集团) 27.73%、中航工业集团 4.87% 持股不变，无公开增减持</td></tr>
+  <tr><td>大宗交易</td><td class="neutral">无</td><td>公开数据最新一笔为 2025-07-16（16.30 元平价成交 570.66 万元），近一年无新增大宗交易</td></tr>
+</table>
+<div class="summary-box">
+  <strong>资金面判断：</strong>整体偏弱。北向与公募基金配置比例低，融资余额近一月下降约 13%，无大股东增持或大宗溢价信号；股东户数由 2025 年末 11.41 万户降至 2026Q3 的 9.66 万户（-15.3%），筹码略有集中但仍属"非常分散"。资金面缺乏增量买盘，短期更依赖基本面验证。
+</div>
+
+<h3>7.6 讨论问题</h3>
+<div class="summary-box">
+  <strong>讨论问题（阅读后可以聊这些）：</strong><br>
+  1. 这笔生意你看懂了吗？一句话说清这家公司怎么赚钱？<br>
+  2. 你最大的担忧是什么？哪个数据让你睡不着？<br>
+  3. 如果现在买入，期待的回报来源是什么？<br>
+  4. 什么情况下你会坚决卖出？
+</div>
+
+</div></div>
+
+<div class="footer">
+  免责声明：本报告仅为个人学习分析，不构成任何投资建议。<br>
+  数据来源：中航重机 2025 年年度报告、2026 年第三季度报告、东方财富数据（股价及估值截至 2026-12-18）
+</div>
+
+</div>
+
+<script>
+(function() {
+  var btns = document.querySelectorAll('.tab-btn:not(.disabled)');
+  var contents = document.querySelectorAll('.tab-content');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      contents.forEach(function(c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      var tab = btn.getAttribute('data-tab');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
