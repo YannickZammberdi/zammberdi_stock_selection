@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亨通光电(600487) 财务分析报告</title>
+<style>
+  @page { margin: 2cm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a; line-height: 1.8; padding: 0;
+    background: #f5f5f5;
+  }
+  .report-wrap { max-width: 800px; margin: 0 auto; background: #fff; }
+  h1 { font-size: 24px; text-align: center; margin-bottom: 4px; padding-top: 30px; color: #1a1a1a; }
+  .subtitle { text-align: center; color: #666; font-size: 13px; margin-bottom: 6px; }
+  .meta { text-align: center; color: #999; font-size: 12px; margin-bottom: 20px; }
+  .tab-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; background: #fff; border-bottom: 2px solid #ddd;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .tab-btn {
+    flex: 0 0 auto; padding: 10px 16px; font-size: 13px; cursor: pointer;
+    border: none; background: #f5f5f5; color: #666;
+    border-right: 1px solid #ddd; transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e8e8e8; }
+  .tab-btn.active { background: #fff; color: #1a1a1a; font-weight: bold; border-bottom: 2px solid #1a1a1a; margin-bottom: -2px; }
+  .tab-btn.disabled { color: #ccc; cursor: not-allowed; background: #fafafa; }
+  .tab-content { display: none; padding: 0; }
+  .tab-content.active { display: block; }
+  .tab-inner { padding: 0 12px; }
+  h2 {
+    font-size: 18px; margin: 28px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid #1a1a1a; color: #1a1a1a;
+  }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: #333; }
+  h4 { font-size: 14px; margin: 14px 0 6px; color: #444; }
+  .bad { color: #c0392b; }
+  .good { color: #27ae60; }
+  .neutral { color: #f39c12; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13px; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: center; }
+  th { background: #f5f5f5; font-weight: 600; color: #333; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .summary-box { background: #f8f4e8; border-left: 4px solid #e67e22; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .danger-box { background: #fde8e8; border-left: 4px solid #c0392b; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .highlight-box { background: #e8f4f8; border-left: 4px solid #2980b9; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+  .verdict { text-align: center; font-size: 20px; font-weight: bold; padding: 20px; margin: 20px 0; border-radius: 8px; }
+  .verdict-ok { background: #f0f8f0; color: #27ae60; border: 2px solid #27ae60; }
+  .verdict-caution { background: #fef8e8; color: #e67e22; border: 2px solid #e67e22; }
+  .verdict-bad { background: #fde8e8; color: #c0392b; border: 2px solid #c0392b; }
+  .score-note { font-size: 13px; color: #666; background: #fafafa; border: 1px dashed #ccc; padding: 8px 12px; margin: 10px 0; }
+  .history-table td:first-child { white-space: nowrap; }
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .fwd-s { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+  .fwd-a { background: #f1f8e9; color: #558b2f; border: 1px solid #7cb342; }
+  .fwd-b { background: #fffde7; color: #f9a825; border: 1px solid #fdd835; }
+  .fwd-c { background: #fff3e0; color: #e65100; border: 1px solid #fb8c00; }
+  .fwd-d { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+  .rating-buy { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+  .rating-outperform { background: #f1f8e9; color: #558b2f; border: 1px solid #7cb342; }
+  .rating-neutral { background: #eeeeee; color: #616161; border: 1px solid #bbbbbb; }
+  .rating-underperform { background: #fff3e0; color: #e65100; border: 1px solid #fb8c00; }
+  .rating-sell { background: #fde8e8; color: #c0392b; border: 1px solid #c0392b; }
+  .track-card td { text-align: left; }
+  .track-card td:first-child { width: 34%; font-weight: 600; background: #f5f5f5; }
+  .rating-card { text-align: center; font-size: 17px; font-weight: bold; padding: 16px; margin: 14px 0; border-radius: 8px; background: #fafafa; border: 1px solid #e0e0e0; }
+  .footer { text-align: center; color: #999; font-size: 11px; margin-top: 40px; padding: 20px 0; border-top: 1px solid #eee; }
+  ul, ol { padding-left: 20px; margin: 8px 0; font-size: 13px; }
+  li { margin-bottom: 4px; }
+  .note { font-size: 12px; color: #999; }
+</style>
+</head>
+<body>
+<div class="report-wrap">
+
+<h1>亨通光电（600487）财务分析报告</h1>
+<p class="subtitle">基于 L1（财务三表）+ L2（关键指标+排雷）+ L3（估值）+ L4（杜邦分析）+ L5（行业分类）+ L6（综合实战）框架</p>
+<p class="meta">分析日期：2026-12-24 | 数据来源：FY2025 年报 + 2026 三季报 + 券商研报 + 东方财富/腾讯行情（2026-12-24）</p>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="summary">总结论</button>
+  <button class="tab-btn" data-tab="l1">L1 三张报表</button>
+  <button class="tab-btn" data-tab="l2">L2 关键指标+排雷</button>
+  <button class="tab-btn" data-tab="l3">L3 估值</button>
+  <button class="tab-btn" data-tab="l4">L4 杜邦分析</button>
+  <button class="tab-btn" data-tab="l5">L5 行业分类</button>
+  <button class="tab-btn" data-tab="l6">L6 综合实战</button>
+</div>
+
+<div class="tab-content active" id="tab-summary"><div class="tab-inner">
+
+<!-- TRACK 机器可读标记（sync 脚本读取，勿删勿改格式）：fwd=前瞻档(S/A/B/C/D)，rating=评级(Buy/Outperform/Neutral/Underperform/Sell)，node=≤12字验证节点 -->
+<!-- TRACK fwd=B rating=Neutral node=Q4现金流与毛利率 -->
+<!-- COVERAGE period=2026-09-30 -->
+
+<h2>三轨摘要</h2>
+<table class="track-card">
+  <tr><td>框架类型</td><td>成长/品质型（L5：混合周期偏成长，选用非周期股评分体系）</td></tr>
+  <tr><td>财务品质分</td><td>72/100（一般关注）</td></tr>
+  <tr><td>前瞻档位</td><td><span class="badge fwd-b">B</span> 悬置/中性但有覆盖：AI 光通信放量已兑现，但现金流、毛利率高点与扩产供给尚未验证</td></tr>
+  <tr><td>投资评级</td><td><span class="badge rating-neutral">Neutral</span></td></tr>
+  <tr><td>一句话结论</td><td>Neutral：AI 光通信量价齐升推动 2026 前三季归母净利 +159.42%（Q3 单季 +299.10%），但 CFO/归母净利仅 0.14（TTM 0.49）、应收账款同比 +30.8%、PB 2.33x 处 5 年 82% 分位，利润高点与现金回款尚未验证；2026 年报 CFO 回补至 ≥45 亿元且 Q4 毛利率 ≥20% 可上调至 Outperform，若 CFO &lt;20 亿元或 Q4 毛利率 &lt;18% 则下调至 Underperform。</td></tr>
+</table>
+
+<h2>一、公司基本画像</h2>
+<table>
+  <tr><th style="width:30%">项目</th><th>内容</th></tr>
+  <tr><td>公司名称</td><td>江苏亨通光电股份有限公司（HENGTONG OPTIC-ELECTRIC CO.,LTD.）</td></tr>
+  <tr><td>股票代码</td><td>600487.SH（上交所主板）</td></tr>
+  <tr><td>所属行业</td><td>通信设备－光通信/光纤光缆 + 智能电网 + 海洋能源与通信（混合周期偏成长）</td></tr>
+  <tr><td>行业地位</td><td>全球光纤通信前 3 强、全球海缆系统前 3 强（公司口径）；全球领先的信息与能源互联解决方案服务商，智算互联与深海科技代表企业</td></tr>
+  <tr><td>FY2025 营收</td><td>668.55 亿元（+11.45%）</td></tr>
+  <tr><td>FY2025 归母净利润</td><td>26.80 亿元（-3.20%）；扣非 25.65 亿元（-0.43%）</td></tr>
+  <tr><td>FY2025 经营现金流</td><td>28.08 亿元（-13.93%）</td></tr>
+  <tr><td>2026 前三季营收</td><td><strong>643.67 亿元（+29.72%）</strong></td></tr>
+  <tr><td>2026 前三季归母净利</td><td><strong>61.63 亿元（+159.42%）</strong>；Q3 单季 30.44 亿元（+299.10%）</td></tr>
+  <tr><td>2026 前三季经营现金流</td><td>8.41 亿元（+70.57%）；CFO/归母净利仅 0.14</td></tr>
+  <tr><td>总资产（2026-09-30）</td><td>838.47 亿元（较年初 +15.88%）</td></tr>
+  <tr><td>归母净资产</td><td>369.72 亿元（BPS 14.99 元）</td></tr>
+  <tr><td>ROE</td><td>2026 前三季加权 17.87%（2025 同期 7.99%）；FY2025 8.96%</td></tr>
+  <tr><td>当前股价 / 总市值</td><td>34.87 元 / 860.03 亿元（2026-12-24 收盘）</td></tr>
+  <tr><td>股权结构</td><td>亨通集团 24.10% + 崔根良 3.86% = 27.96%，实控人崔根良、崔巍；股东户数 63.66 万户（2026-09-30）</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>行业类型与评分体系：</strong>混合周期（偏成长）——光通信存在明显的供需周期（2018 年高点 → 2019–2022 年低谷 → 2026 年 AI 景气），但智能电网、铜导体、海洋能源与通信提供长期成长与稳定性。按 <code>industry-classification.md</code>，混合周期股可自行判断评分体系；本报告选用<strong>非周期股评分体系</strong>，理由：公司利润由 AI 算力驱动的长期需求与高附加值产品结构升级主导，电网/海洋基本盘平滑单一光纤价格波动。同时保留周期视角的 PB 分位与周期位置警示，避免把景气高点当作常态。
+</div>
+
+<p class="score-note"><strong>评分口径说明：</strong><span>首次分析：混合周期偏成长，选用非周期股体系，无历史版本</span></p>
+
+<h2>综合评分（百分制）</h2>
+<table>
+  <tr><th style="width:28%">维度</th><th style="width:10%">得分</th><th>说明</th></tr>
+  <tr><td>ROE（15分）</td><td class="good" style="font-weight:bold">15</td><td style="text-align:left">2026 前三季加权 17.87%（年化约 23%），TTM 约 18.8%，≥15%</td></tr>
+  <tr><td>杜邦驱动质量（5分）</td><td class="neutral">3</td><td style="text-align:left">均衡型：净利率 7.93% × 周转 1.04 × 权益乘数 2.07（TTM），靠利润率与周转改善，非加杠杆</td></tr>
+  <tr><td>利润含金量 CFO/净利（15分）</td><td class="bad" style="font-weight:bold">0</td><td style="text-align:left">TTM CFO 31.56 亿 / 归母 64.68 亿 = 0.49（&lt;0.5）；9M 仅 8.41/61.63=0.14；FY2025 为 1.05</td></tr>
+  <tr><td>营收增长（10分）</td><td class="good" style="font-weight:bold">10</td><td style="text-align:left">2026 前三季 +29.72%，Q3 单季 +27.14%，≥10%</td></tr>
+  <tr><td>利润增长（10分）</td><td class="good" style="font-weight:bold">10</td><td style="text-align:left">归母 9M +159.42%，Q3 单季 +299.10%，≥15%</td></tr>
+  <tr><td>负债率（10分）</td><td class="neutral">7</td><td style="text-align:left">51.73%（与年初持平），处 40–55% 区间</td></tr>
+  <tr><td>短期偿债（10分）</td><td class="neutral">7</td><td style="text-align:left">货币资金 132.66 亿 vs 短期有息 138.10 亿（短借 123.30 + 一年内到期 14.80），覆盖约 96%，基本覆盖</td></tr>
+  <tr><td>毛利率水平与趋势（10分）</td><td class="neutral">7</td><td style="text-align:left">9M 19.53%（历史 12–16%），Q3 单季 24.72%，≥15% 且趋势向上，但高位波动大</td></tr>
+  <tr><td>估值（PE vs 合理区间）（10分）</td><td class="good" style="font-weight:bold">10</td><td style="text-align:left">PE(TTM) 13.3x，低于 ROE 15–20% 对应的 15–25x 合理区间；但 PB 2.33x 处 5 年 82% 分位，需以周期视角交叉验证</td></tr>
+  <tr><td>FCF（5分）</td><td class="neutral">3</td><td style="text-align:left">TTM FCF -3.34 亿元（CFO 31.56 − capex 34.89），FY2025 -0.30 亿、FY2024 +12.28 亿，偶尔为负</td></tr>
+  <tr style="font-weight:bold;background:#e8e8e8"><td>总分</td><td style="font-size:16px">72/100</td><td style="text-align:left">一般关注（60–80）—— 增长与盈利爆发，被现金流质量、毛利率高位与周期/扩产风险拖累</td></tr>
+</table>
+
+<div class="verdict verdict-caution">一般关注（72/100分）</div>
+
+<!-- 评分沿革：由sync脚本从 scores.json 注入，生成时保留此注释不动 -->
+<h2 style="margin-top:16px">评分沿革</h2>
+<style>.history-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px}.history-table th,.history-table td{border:1px solid #ddd;padding:6px 8px;text-align:center}.history-table th{background:#f0f0f0;font-weight:bold}.history-table td.good{color:#27ae60}.history-table td.neutral{color:#e67e22}.history-table td.bad{color:#c0392b}</style><table class="history-table">
+  <tr><th>日期</th><th>评分</th><th>评分体系</th><th>变化原因</th></tr>
+  <tr><td>2026-12-24</td><td class="neutral" style="font-weight:bold">72/100</td><td>混合周期</td><td style="text-align:left">首次分析：混合周期偏成长，选用非周期股体系，无历史版本</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>综合诊断：</strong>亨通光电是全球光缆与海缆龙头，2026 年 AI 数据中心算力需求引爆光通信景气，前三季营收 643.67 亿（+29.72%）、归母 61.63 亿（+159.42%），Q3 单季毛利率 24.72%、净利率 13.62%，盈利弹性充分兑现。但利润爆发并未同步转化为现金：9M CFO 仅 8.41 亿，应收票据及账款 272.57 亿（较年初 +31.0%）、存货 122.54 亿（+29.9%）。当前 PE(TTM) 13.3x 处 5 年 1.7% 分位，看似便宜；但 PB 2.33x 处 5 年 82% 分位，Q3 毛利率处于历史高位，低 PE 可能是市场对周期高点盈利可持续性的折价。股价 52 周自 124.89 元回落至 34.87 元（-72%），筹码显著分散，控股股东增持 4–6 亿元与回购 1–2 亿元形成托底但规模有限。<br><br>
+  <strong>核心优势：</strong>① AI 光通信量价齐升，2026 前三季归母 +159.42%、Q3 单季 +299.10%，毛利率升至 24.72%；② 全球光纤通信与海缆系统前 3 强，能源互联在手订单 &gt;240 亿元、海洋通信 &gt;60 亿元、PEACE 跨洋海缆 &gt;3 亿美元；③ 智能电网 2025 年收入 247.96 亿（占 37.1%）、铜导体 200.84 亿（30.0%），提供多元化基本盘；④ PE(TTM) 13.3x、2026E 约 10.6x，控股股东拟增持 4–6 亿元、公司回购 1–2 亿元。<br><br>
+  <strong>核心风险：</strong>① 现金流与利润背离：9M CFO/归母 0.14、TTM 0.49，应收 +30.8%、存货 +28.1%，回款未验证；② 盈利处历史高位：Q3 毛利率 24.72%、净利率 13.62% 远高于历史 12–16%/4–5%，光通信高景气可持续性待观察；③ 扩产与摊薄：拟定增 ≤66.36 亿元、最多发行 7.40 亿股（≤30% 股本），投向光纤/CPO/AI 光互联/海缆，增加供给与摊薄；④ 周期与筹码风险：PB 5 年 82% 分位，股价 52 周振幅巨大，股东户数较 3 月末 +186%，北向与机构 10 月后减持。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l1"><div class="tab-inner">
+
+<h2>二、核心财务数据</h2>
+
+<h3>2.1 利润表</h3>
+<h4>FY2025 年度</h4>
+<table>
+  <tr><th>指标</th><th>FY2025</th><th>FY2024</th><th>同比</th><th>评价</th></tr>
+  <tr><td>营业收入</td><td>668.55 亿</td><td>599.84 亿</td><td>+11.45%</td><td class="good">稳健增长</td></tr>
+  <tr><td>归母净利润</td><td>26.80 亿</td><td>27.69 亿</td><td>-3.20%</td><td class="neutral">承压</td></tr>
+  <tr><td>扣非净利润</td><td>25.65 亿</td><td>25.76 亿</td><td>-0.43%</td><td class="neutral">基本持平</td></tr>
+  <tr><td>毛利率</td><td>12.46%</td><td>13.21%</td><td>-0.75pct</td><td class="neutral">偏低</td></tr>
+  <tr><td>归母净利率</td><td>4.26%</td><td>4.95%</td><td>-0.69pct</td><td class="neutral">偏低</td></tr>
+  <tr><td>期间费用率</td><td>7.95%</td><td>8.29%</td><td>-0.34pct</td><td class="good">管控改善</td></tr>
+  <tr><td>Q4 营收</td><td>172.34 亿</td><td>175.85 亿</td><td>-2.0%</td><td class="neutral">走弱</td></tr>
+  <tr><td>Q4 归母净利</td><td>3.04 亿</td><td>4.54 亿</td><td>-33.0%</td><td class="bad">明显下滑</td></tr>
+</table>
+
+<h4>2026 前三季度（含 Q3 单季）</h4>
+<table>
+  <tr><th>指标</th><th>2026 前三季</th><th>2025 前三季</th><th>同比</th><th>评价</th></tr>
+  <tr><td>营业收入</td><td>643.67 亿</td><td>496.21 亿</td><td>+29.72%</td><td class="good">加速</td></tr>
+  <tr><td>归母净利润</td><td>61.63 亿</td><td>23.76 亿</td><td>+159.42%</td><td class="good">爆发式增长</td></tr>
+  <tr><td>扣非净利润</td><td>61.48 亿</td><td>23.40 亿</td><td>+162.80%</td><td class="good">非经常性占比仅 0.2%</td></tr>
+  <tr><td>毛利率</td><td>19.53%</td><td>13.35%</td><td>+6.18pct</td><td class="good">显著提升</td></tr>
+  <tr><td>归母净利率</td><td>9.58%</td><td>4.79%</td><td>+4.79pct</td><td class="good">提升</td></tr>
+  <tr><td>期间费用率</td><td>8.31%</td><td>7.92%</td><td>+0.39pct</td><td class="neutral">研发投入加大</td></tr>
+  <tr><td>Q3 单季营收</td><td>223.41 亿</td><td>175.72 亿</td><td>+27.14%</td><td class="good">量价齐升</td></tr>
+  <tr><td>Q3 单季归母净利</td><td>30.44 亿</td><td>7.63 亿</td><td>+299.10%</td><td class="good">盈利弹性释放</td></tr>
+  <tr><td>Q3 单季毛利率</td><td>24.72%</td><td>12.92%</td><td>+11.80pct</td><td class="good">历史高位，需验证</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>利润表解读：</strong>FY2025 营收 +11.45% 但归母 -3.20%，主要受铜导体低毛利与光通信尚未回暖拖累；2026 年 AI 算力需求带动光通信量价齐升，前三季归母 +159.42%，Q3 单季归母 +299.10%、毛利率 24.72%（同比 +11.80pct），非经常性损益占比仅 0.2%，利润增长含金量高。但研发费用 9M 25.03 亿元（+54.37%）、财务费用 4.53 亿元（+155.75%），且毛利率处历史高位，需观察 Q4 是否延续。
+</div>
+
+<h3>2.2 资产负债表</h3>
+<table>
+  <tr><th>科目</th><th>2026-09-30</th><th>2025-12-31</th><th>变化</th><th>评价</th></tr>
+  <tr><td>货币资金</td><td>132.66 亿</td><td>133.75 亿</td><td>-0.8%</td><td class="neutral">基本持平</td></tr>
+  <tr><td>应收票据及账款</td><td>272.57 亿</td><td>208.08 亿</td><td>+31.0%</td><td class="neutral">增速略高于营收</td></tr>
+  <tr><td>应收账款</td><td>239.13 亿</td><td>173.75 亿</td><td>+37.6%（同比 +30.8%）</td><td class="neutral">需跟踪回款</td></tr>
+  <tr><td>存货</td><td>122.54 亿</td><td>94.33 亿</td><td>+29.9%（同比 +28.1%）</td><td class="neutral">与营收增速匹配</td></tr>
+  <tr><td>短期借款</td><td>123.30 亿</td><td>95.57 亿</td><td>+29.0%</td><td class="neutral">营运资金需求上升</td></tr>
+  <tr><td>长期借款</td><td>41.42 亿</td><td>27.16 亿</td><td>+52.5%</td><td class="neutral">扩产融资增加</td></tr>
+  <tr><td>资产负债率</td><td>51.73%</td><td>51.73%</td><td>持平</td><td class="good">健康</td></tr>
+  <tr><td>归母净资产</td><td>369.72 亿</td><td>317.80 亿</td><td>+16.4%</td><td class="good">增厚</td></tr>
+  <tr><td>总资产</td><td>838.47 亿</td><td>723.62 亿</td><td>+15.9%</td><td class="neutral">扩张</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>资产负债表解读：</strong>资产负债率 51.73% 稳定，归母净资产增厚至 369.72 亿元（+16.4%）。但有息负债合计约 180.35 亿元（短借 123.30 + 一年内到期 14.80 + 长借 41.42 + 租赁 0.83），净负债约 47.69 亿元；货币资金 132.66 亿元对短期有息 138.10 亿元覆盖约 96%，流动比率 1.64，短期偿债基本覆盖但安全垫不厚。应收与存货合计 395.11 亿元，占总资产 47.1%，营运资本占用是当前最需盯住的科目。
+</div>
+
+<h3>2.3 现金流量表</h3>
+<table>
+  <tr><th>指标</th><th>2026 前三季</th><th>2025 前三季</th><th>FY2025</th><th>FY2024</th><th>评价</th></tr>
+  <tr><td>经营现金流（CFO）</td><td>8.41 亿</td><td>4.93 亿</td><td>28.08 亿</td><td>32.62 亿</td><td class="neutral">同比改善但远低于利润</td></tr>
+  <tr><td>投资现金流（CFI）</td><td>-21.91 亿</td><td>-17.15 亿</td><td>-25.02 亿</td><td>-16.61 亿</td><td class="neutral">扩产开支增加</td></tr>
+  <tr><td>筹资现金流（CFF）</td><td>+18.88 亿</td><td>+10.67 亿</td><td>-8.83 亿</td><td>-10.63 亿</td><td class="neutral">借款补充营运资金</td></tr>
+  <tr><td>CFO/归母净利</td><td>0.14</td><td>0.21</td><td>1.05</td><td>1.18</td><td class="bad">显著恶化</td></tr>
+  <tr><td>资本开支</td><td>26.31 亿</td><td>19.79 亿</td><td>28.38 亿</td><td>20.34 亿</td><td class="neutral">扩产期</td></tr>
+  <tr><td>自由现金流（FCF）</td><td>-17.89 亿</td><td>-14.86 亿</td><td>-0.30 亿</td><td>+12.28 亿</td><td class="bad">转负</td></tr>
+</table>
+
+<div class="summary-box">
+  <strong>现金流解读：</strong>2026 前三季 CFO 8.41 亿元，同比 +70.57%，但相对 61.63 亿元归母净利仅 0.14；TTM CFO 31.56 亿元 / TTM 归母 64.68 亿元 = 0.49，低于 0.5 阈值。应收与存货合计增加约 92.7 亿元，是现金流被占用的主因。资本开支 26.31 亿元（+32.9%）叠加 66.36 亿元拟定增，未来两年折旧与现金流压力仍大。造血能力目前依赖外部融资与营运资本回补，Q4 回款是验证盈利质量的第一关。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l2"><div class="tab-inner">
+
+<h2>三、关键指标与排雷（L2框架）</h2>
+
+<h3>3.1 关键盈利指标</h3>
+<table>
+  <tr><th>指标</th><th>本期</th><th>好公司标准</th><th>评价</th></tr>
+  <tr><td>ROE</td><td>17.87%（2026 前三季加权）</td><td>&gt;15%</td><td class="good">达标（季度口径）</td></tr>
+  <tr><td>毛利率</td><td>19.53%（9M）；Q3 单季 24.72%</td><td>&gt;15% 且稳定/提升</td><td class="good">提升但处高位</td></tr>
+  <tr><td>归母净利率</td><td>9.58%（9M）；Q3 单季 13.62%</td><td>&gt;5%</td><td class="good">达标</td></tr>
+  <tr><td>营收增长</td><td>+29.72%（9M）</td><td>&gt;10%</td><td class="good">优秀</td></tr>
+  <tr><td>利润增长</td><td>+159.42%（9M）</td><td>&gt;15%</td><td class="good">优秀</td></tr>
+  <tr><td>CFO/净利润</td><td>0.14（9M）；TTM 0.49；FY2025 1.05</td><td>&gt;1.0</td><td class="bad">不达标（恶化）</td></tr>
+  <tr><td>负债率</td><td>51.73%</td><td>&lt;55%</td><td class="good">达标</td></tr>
+  <tr><td>分红率</td><td>25.1%（2025 年度）</td><td>&gt;30%</td><td class="neutral">偏低（股息率 0.79%）</td></tr>
+</table>
+
+<h3>3.2 分业务分析（FY2025 年报口径）</h3>
+<table>
+  <tr><th>业务板块</th><th>营收</th><th>占比</th><th>同比</th><th>毛利率</th><th>评价</th></tr>
+  <tr><td>智能电网</td><td>247.96 亿</td><td>37.1%</td><td>+11.8%</td><td>13.0%</td><td class="good">第一大基本盘，稳增</td></tr>
+  <tr><td>铜导体</td><td>200.84 亿</td><td>30.0%</td><td>+33.8%</td><td>1.4%</td><td class="neutral">规模大、毛利极薄</td></tr>
+  <tr><td>工业与新能源智能</td><td>73.08 亿</td><td>10.9%</td><td>+8.0%</td><td>14.0%</td><td class="neutral">平稳</td></tr>
+  <tr><td>海洋能源与通信</td><td>57.37 亿</td><td>8.6%</td><td>-0.02%</td><td>33.7%</td><td class="good">高毛利，订单充足</td></tr>
+  <tr><td>光通信</td><td>56.09 亿</td><td>8.4%</td><td>-14.5%</td><td>27.5%</td><td class="good">2025 低基数，2026 爆发</td></tr>
+  <tr><td>其他</td><td>25.70 亿</td><td>3.8%</td><td>-19.6%</td><td>11.4%</td><td class="neutral">—</td></tr>
+  <tr><td>其他（补充）</td><td>7.52 亿</td><td>1.1%</td><td>+41.9%</td><td>2.4%</td><td class="neutral">—</td></tr>
+</table>
+<p class="note">注：2026 年三季报未披露分板块季度数据；公司口径「光通信业务大幅增长」、智能电网及能源传输材料业务稳步增长。2025 年光通信仅占营收 8.4%、毛利额 18.5%，2026 年利润爆发主要来自光通信量价齐升，结构占比明显提升（具体数值待 2026 年报披露）。</p>
+
+<h3>3.3 排雷清单</h3>
+<table>
+  <tr><th>风险项</th><th>严重程度</th><th>依据</th></tr>
+  <tr><td>经营现金流与利润背离</td><td class="bad">红</td><td>9M CFO 8.41 亿 vs 归母 61.63 亿，CFO/净利 0.14；TTM 0.49；应收 +30.8%、存货 +28.1%</td></tr>
+  <tr><td>应收账款高企</td><td class="neutral">黄</td><td>应收票据及账款 272.57 亿，占总资产 32.5%、归母净资产 73.7%；应收账款同比 +30.8%</td></tr>
+  <tr><td>毛利率处历史高位</td><td class="neutral">黄</td><td>Q3 单季 24.72% vs 历史 12–16%；光通信高景气与产品结构可持续性待验证</td></tr>
+  <tr><td>短期偿债安全垫薄</td><td class="neutral">黄</td><td>货币资金 132.66 亿 vs 短期有息 138.10 亿，缺口约 5.4 亿；流动比率 1.64</td></tr>
+  <tr><td>定增摊薄与扩产供给</td><td class="neutral">黄</td><td>拟定增 ≤66.36 亿元、发行 ≤7.40 亿股（≤30% 股本），投向光纤/CPO/AI 光互联/海缆；补流 19.9 亿</td></tr>
+  <tr><td>控股股东股权质押</td><td class="neutral">黄</td><td>2026-12-19 公告部分股权质押及解除质押，具体比例待补充；控股股东同时拟增持 4–6 亿元</td></tr>
+  <tr><td>股价与筹码波动</td><td class="neutral">黄</td><td>52 周 19.23–124.89 元，现价 34.87 元（较峰值 -72%）；股东户数 63.66 万，较 3 月末 22.23 万 +186%</td></tr>
+</table>
+
+<h4>正面项</h4>
+<table>
+  <tr><th>正面项</th><th>依据</th></tr>
+  <tr><td>利润含金量高（非经常性低）</td><td class="good">9M 非经常性损益占归母净利仅 0.2%，扣非 61.48 亿（+162.80%）</td></tr>
+  <tr><td>在手订单充足</td><td class="good">能源互联（海缆/海洋工程/陆缆）&gt;240 亿元、海洋通信 &gt;60 亿元、PEACE 跨洋海缆 &gt;3 亿美元</td></tr>
+  <tr><td>研发投入加大</td><td class="good">9M 研发费用 25.03 亿元（+54.37%），研发费用率 3.89%</td></tr>
+  <tr><td>连续分红</td><td class="good">2016–2025 年连续现金分红；2025 年度 10 派 2.75 元，分红率 25.1%</td></tr>
+  <tr><td>资产结构稳定</td><td class="good">负债率 51.73%，商誉仅 6.19 亿元（占归母净资产 1.7%）</td></tr>
+  <tr><td>股东回报动作</td><td class="good">控股股东拟增持 4–6 亿元（已首次增持 55 万股）；公司回购 1–2 亿元（截至 12/24 已回购 213 万股、8,237.94 万元）</td></tr>
+</table>
+
+</div></div>
+
+<div class="tab-content" id="tab-l3"><div class="tab-inner">
+
+<h2>四、估值分析（L3框架）</h2>
+
+<h3>4.1 当前估值</h3>
+<table>
+  <tr><th>指标</th><th>当前值</th><th>历史分位 / 对照</th><th>行业均值/中位</th></tr>
+  <tr><td>股价（2026-12-24）</td><td>34.87 元</td><td>52 周 19.23–124.89 元</td><td>—</td></tr>
+  <tr><td>总市值</td><td>860.03 亿元</td><td>—</td><td>—</td></tr>
+  <tr><td>PE(TTM)</td><td>13.30x</td><td>5 年 1.7% 分位（中位 18.72x）</td><td>可比中位约 21.8x</td></tr>
+  <tr><td>PE(TTM 扣非)</td><td>13.49x</td><td>—</td><td>—</td></tr>
+  <tr><td>PE(2026E)</td><td>约 10.6x</td><td>券商预测中值 EPS 约 3.30 元</td><td>—</td></tr>
+  <tr><td>PE(2027E)</td><td>约 8.2x</td><td>券商预测中值 EPS 约 4.25 元</td><td>—</td></tr>
+  <tr><td>PB</td><td>2.33x</td><td>5 年 82.0% 分位（中位 1.55x）</td><td>可比中位约 2.17x</td></tr>
+  <tr><td>PS(TTM)</td><td>1.05x</td><td>—</td><td>—</td></tr>
+  <tr><td>PCF(TTM)</td><td>27.25x</td><td>TTM CFO 31.56 亿</td><td>—</td></tr>
+  <tr><td>股息率</td><td>0.79%</td><td>2025 年度 0.275 元/股</td><td>—</td></tr>
+</table>
+<p class="note">可比公司为中天科技（600522）、长飞光纤（601869）、烽火通信（600498）+ 本公司四家中位。PE、PB 均取自 2026-12-24 行情；2026E/2027E 采用最近 4 份券商预测（华龙 3.36/4.28、开源 3.52/4.74、群益 2.98/3.71 等）中值：2026E 约 3.30 元、2027E 约 4.25 元。</p>
+
+<h3>4.2 估值区间</h3>
+<h4>PE Band（非周期股框架；周期视角需交叉看 PB）</h4>
+<table>
+  <tr><th>情景</th><th>估值</th><th>对应说明</th></tr>
+  <tr><td>悲观</td><td>24.0 元</td><td>2027E EPS 2.40 元 × 10x：行业扩产/价格回落，盈利回归常态</td></tr>
+  <tr><td>保守</td><td>33.0 元</td><td>2027E EPS 3.00 元 × 11x：光通信增速放缓、毛利率回落</td></tr>
+  <tr><td>中性</td><td>40.8 元</td><td>2027E EPS 3.40 元 × 12x：盈利维持但高毛利向常态回归</td></tr>
+  <tr><td>券商一致</td><td>55.3 元</td><td>2027E EPS 4.25 元 × 13x：光通信高景气延续</td></tr>
+  <tr><td>当前价</td><td>34.87 元</td><td>对应 2027E PE 约 7.7x</td></tr>
+  <tr><td>历史高位</td><td>85.3 元</td><td>2026E EPS 3.30 元 × 5 年 PE 80% 分位 25.9x（区间参考，非目标）</td></tr>
+</table>
+
+<h4>历史 PE 区间（近 5 年）</h4>
+<table>
+  <tr><th>最大值</th><th>80% 分位</th><th>50% 分位</th><th>20% 分位</th><th>最小值</th><th>当前</th></tr>
+  <tr><td>93.95x</td><td>26.36x</td><td>18.72x</td><td>15.21x</td><td>12.90x</td><td class="good">13.30x（1.7% 分位）</td></tr>
+</table>
+<div class="danger-box">
+  <strong>估值分化警示：</strong>PE(TTM) 13.3x 处 5 年 1.7% 分位，看似极低；但 PB 2.33x 处 5 年 82.0% 分位，且 Q3 单季毛利率 24.72%、净利率 13.62% 均处历史高位。低 PE 是分母（利润）飙升的结果，不能直接等同于便宜——按周期视角，需警惕「低 PE + 周期高点」的周期陷阱。中性情景 EPS 3.40 元故意低于券商预测中值约 4.25 元，以反映高毛利回归常态的假设。
+</div>
+
+<h3>4.3 估值总结</h3>
+<div class="highlight-box">
+  <strong>估值判断：</strong>估值处于「PE 低 / PB 高」的分化状态。以 2026E EPS 3.30 元计 PE 约 10.6x，PEG &lt;1，若 AI 光通信景气延续，当前价格具备修复空间（中性情景 40.8 元，+17.0%）；但 PB 已升至 5 年 82% 分位，市场显然未把 2026 年高盈利当作常态。建议以「现金流回补 + 毛利率守住 20%」作为估值修复的前提，当前评级 Neutral，等待 2026 年报验证后再决定是否提高赔率权重。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l4"><div class="tab-inner">
+
+<h2>五、杜邦分析（L4框架）</h2>
+
+<h3>5.1 杜邦拆解</h3>
+<table>
+  <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>2026 TTM</th><th>判断</th></tr>
+  <tr><td>归母净利率</td><td>4.68%</td><td>4.95%</td><td>4.26%</td><td class="good">7.93%</td><td>2026 显著抬升</td></tr>
+  <tr><td>资产周转率</td><td>0.81</td><td>0.93</td><td>0.96</td><td class="good">1.04</td><td>持续改善</td></tr>
+  <tr><td>权益乘数（期末）</td><td>2.22</td><td>2.15</td><td>2.07</td><td>2.07</td><td>稳中有降</td></tr>
+  <tr><td>ROE（加权/披露）</td><td>8.71%</td><td>10.28%</td><td>8.96%</td><td class="good">18.8%</td><td>利润率驱动跃升</td></tr>
+</table>
+<p class="note">注：2026 TTM 净利率 = TTM 归母 64.68 亿 / TTM 营收 816.01 亿；周转率按平均总资产；权益乘数为期末口径；ROE 为披露加权口径（TTM 按平均归母权益测算），因平均/期末口径差异乘积与 ROE 略有出入。</p>
+
+<h3>5.2 赚钱模式判断</h3>
+<div class="highlight-box">
+  <strong>赚钱模式：均衡偏周转型。</strong>2026 TTM 归母净利率 7.93%、资产周转率 1.04、权益乘数 2.07，去杠杆 ROA = 7.93% × 1.04 = 8.25%。与 FY2025（净利率 4.26% × 周转 0.96 = ROA 4.09%）相比，ROE 提升主要来自净利率修复（Q3 单季 13.62%）与周转改善，权益乘数保持 2.07 未加杠杆，模式健康。但净利率的跃升高度依赖光通信高毛利产品，盈利结构集中度上升，需验证是否为可持续的新常态。
+</div>
+
+<h3>5.3 去杠杆 ROA 与资产回报效率</h3>
+<table>
+  <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>2026 TTM</th><th>评价</th></tr>
+  <tr><td>去杠杆 ROA（净利率×周转）</td><td>3.79%</td><td>4.60%</td><td>4.09%</td><td class="good">8.25%</td><td>翻倍，资产效率改善</td></tr>
+  <tr><td>每 1 元总资产产生净利润</td><td>0.038 元</td><td>0.043 元</td><td>0.038 元</td><td class="good">0.083 元</td><td>显著提升</td></tr>
+</table>
+
+<h3>5.4 核心结论</h3>
+<div class="summary-box">
+  <strong>杜邦结论：</strong>ROE 从 FY2025 的 8.96% 跃升至 2026 TTM 约 18.8%，拆解看是「净利率 4.26% → 7.93%」与「周转 0.96 → 1.04」双升，权益乘数稳定在 2.07，没有依赖加杠杆，这是积极信号。但资产回报的跃升集中在 2026 年光通信景气爆发期，去杠杆 ROA 8.25% 能否持续，取决于 Q3 的 24.72% 毛利率是否可持续以及应收/存货能否顺利回款。若毛利率回落至 18–20%，ROE 可能回落至 12–14% 区间，对应估值也应下调。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l5"><div class="tab-inner">
+
+<h2>六、行业分类（L5框架）</h2>
+
+<h3>6.1 行业类型判断</h3>
+<div class="summary-box">
+  <strong>行业类型：混合周期（偏成长），选用非周期股评分体系。</strong><br><br>
+  <strong>判断依据（对齐 industry-classification.md）：</strong>通信设备/光通信未在纯周期或非周期清单中单列，按「有长期成长趋势 + 阶段性供需波动」归入<strong>混合周期</strong>：① 光通信历史上呈明显周期（2018 年 ROE 22%、2019–2022 年回落至 7–10%、2026 年 AI 景气推动 9M ROE 17.87%）；② 智能电网（2025 占营收 37.1%）、铜导体（30.0%）、海洋能源与通信（8.6%）提供长期成长与稳定性，并非单纯商品价格博弈；③ 当前利润由 AI 算力光通信的高附加值产品结构升级驱动，长期需求趋势主导。按混合周期股可自行判断评分体系的规则，本报告选用<strong>非周期股评分体系</strong>，并在 L3/L6 保留 PB 分位、周期位置与扩产供给的警示。L3 因此采用 PE Band，但将 PB 2.33x（5 年 82% 分位）作为强制交叉验证。
+</div>
+
+<h3>6.2 集中度与壁垒</h3>
+<table>
+  <tr><th>维度</th><th>判断</th><th>依据</th></tr>
+  <tr><td>市场格局</td><td class="neutral">中度集中 / 正在集中</td><td>全球光纤光缆与海缆 CR3 较高；国内主要长飞、亨通、中天、烽火；海缆主要东方电缆、中天、亨通</td></tr>
+  <tr><td>进入壁垒</td><td class="good">高</td><td>光纤预制棒/海底光缆技术、运营商与电网认证、海缆船与敷设资质、全球渠道与项目业绩</td></tr>
+  <tr><td>产能周期</td><td class="neutral">扩张中</td><td>拟定增 ≤66.36 亿元投向新一代光纤、内蒙古光学新材料、CPO 封装、AI 先进光互联、海缆与敷设船，行业高毛利可能引发扩产</td></tr>
+  <tr><td>客户与定价</td><td class="neutral">中高粘性 / 价格竞争</td><td>运营商集采与电网/海风招标认证周期长，但集采价格与产品结构决定毛利率；海外 PEACE 项目提供运营收入</td></tr>
+</table>
+
+<h3>6.3 生命周期与周期位置</h3>
+<div class="highlight-box">
+  <strong>生命周期 / 周期位置：</strong>光通信处于成长期（AI 算力驱动新一轮景气），智能电网处于成熟期，海洋能源与通信处于成长期。整体处于<strong>成长期中后段 / 光通信景气高位</strong>：Q3 单季毛利率 24.72%、净利率 13.62% 远高于历史中枢，PB 2.33x 处 5 年 82% 分位，并非周期底部。若以周期视角，当前不是「底部布局」位置，而是需要验证高景气持续性与供给扩张节奏的位置。
+</div>
+
+<h3>6.4 同行对比</h3>
+<table>
+  <tr><th>指标</th><th>亨通光电</th><th>中天科技</th><th>长飞光纤</th><th>烽火通信</th><th>可比中位</th><th>评价</th></tr>
+  <tr><td>ROE（2026 三季报）</td><td>17.87%</td><td>10.19%</td><td>36.65%</td><td>1.79%</td><td>14.03%</td><td class="good">高</td></tr>
+  <tr><td>毛利率</td><td>19.53%</td><td>17.3%</td><td>55.3%</td><td>21.4%</td><td>20.47%</td><td class="neutral">中</td></tr>
+  <tr><td>净利率（销售）</td><td>9.93%</td><td>8.4%</td><td>34.9%</td><td>1.4%</td><td>9.17%</td><td class="neutral">中高</td></tr>
+  <tr><td>负债率</td><td>51.73%</td><td>42.4%</td><td>47.9%</td><td>63.5%</td><td>49.82%</td><td class="neutral">中</td></tr>
+  <tr><td>营收增速</td><td>+29.72%</td><td>+27.6%</td><td>+86.1%</td><td>+19.8%</td><td>+28.66%</td><td class="neutral">中</td></tr>
+  <tr><td>PE(TTM)</td><td>13.3x</td><td>15.6x</td><td>28.1x</td><td>150.3x</td><td>21.8x</td><td class="good">低</td></tr>
+  <tr><td>PB</td><td>2.33x</td><td>1.78x</td><td>10.20x</td><td>2.01x</td><td>2.17x</td><td class="neutral">中</td></tr>
+</table>
+<p class="note">数据：2026 三季报财务指标（营收增速/利润增速/ROE/毛利率/净利率/负债率）与 2026-12-24 行情估值；可比中位为 4 家公司中位数。</p>
+
+<div class="summary-box">
+  <strong>竞争位置：</strong>亨通营收规模最大（643.67 亿元，高于中天 484.4 亿、长飞 191.2 亿、烽火 204.4 亿），盈利居中上，估值最低；但光通信纯度低于长飞（长飞毛利率 55.3%、净利率 34.9%，亨通 19.5%/9.9%），低估值有业务结构原因。若 AI 光通信占比继续提升，亨通存在估值重估空间；若光纤景气回落，智能电网/海洋/铜导体提供一定缓冲。
+</div>
+
+<h3>6.5 估值方法匹配</h3>
+<div class="summary-box">
+  <strong>估值方法：</strong>成长型行业首选 PS/PEG，盈利为正后以 PE 为主、PB/订单交叉验证。当前 PS 1.05x（&lt;10 合理）、PE(TTM) 13.3x、PEG &lt;1，表面匹配；但 PB 2.33x 处 5 年 82% 分位，说明 PE 低是利润高点造成的。建议采用「PE + PB + 现金流」三重验证，而不是单看低 PE 判断便宜。
+</div>
+
+</div></div>
+
+<div class="tab-content" id="tab-l6"><div class="tab-inner">
+
+<h2>七、综合实战（L6框架）</h2>
+
+<h3>7.1 六步法总结</h3>
+<div class="summary-box">
+  Step 1 - 行业定位：混合周期偏成长（光通信 + 智能电网 + 海洋能源与通信），全球光缆/海缆前 3，技术+资质+规模壁垒，集中度较高且在提升。<br>
+  Step 2 - 财务体检：ROE 9M 17.87%，均衡偏周转杜邦（净利率 7.93% × 周转 1.04 × 权益乘数 2.07），CFO/净利 0.14（TTM 0.49），应收/存货大幅占用。<br>
+  Step 3 - 估值判断：PE(TTM) 13.3x（5 年 1.7% 分位），PB 2.33x（5 年 82% 分位），2026E PE 约 10.6x，估值分化。<br>
+  Step 4 - 风险排查：现金流与利润背离、毛利率处历史高位、66.36 亿定增扩产与摊薄、股价高波动与筹码分散。<br>
+  Step 5 - 结论：好公司（全球前三 + AI 景气兑现），价格不贵但盈利可持续性未验证，中性看待。<br>
+  Step 6 - 跟踪：Q4/全年 CFO 回补、Q4 单季毛利率、光通信收入增速、应收增速、定增与扩产节奏。
+</div>
+
+<h3>前瞻状态（三轨：前瞻档，定性不打分）</h3>
+<table>
+  <tr><th style="width:26%">字段</th><th>内容</th></tr>
+  <tr><td>前瞻档位</td><td><span class="badge fwd-b">B</span> 悬置/中性但有覆盖：2026Q3 业绩已兑现 AI 光通信高景气，但现金流回补、毛利率高点与扩产供给尚未验证</td></tr>
+  <tr><td>风险方向与量级</td><td>双向 · 高（AI 光通信/海洋订单正向；现金流、毛利率回落、扩产供给与摊薄负向）</td></tr>
+  <tr><td>正向变量</td><td>AI 算力光通信量价齐升；能源互联在手订单 &gt;240 亿、海洋通信 &gt;60 亿、PEACE &gt;3 亿美元；控股股东增持 4–6 亿元 + 回购 1–2 亿元；定增投向 AI 光互联/CPO/海缆</td></tr>
+  <tr><td>覆盖程度</td><td>中（智能电网/铜导体/海洋基本盘与在手订单提供覆盖；应收/存货占用与高位毛利率削弱安全垫）</td></tr>
+  <tr><td>验证节点</td><td>2026 年报 CFO 回补与 Q4 单季毛利率（年报预约 2027-04-24 披露）</td></tr>
+  <tr><td>升档条件</td><td>2026 全年 CFO ≥45 亿元（CFO/净利 ≥0.5）且 Q4 单季毛利率 ≥20%；或 2027Q1 光通信收入同比 ≥30% 且毛利率 ≥22%</td></tr>
+  <tr><td>降档条件</td><td>2026 全年 CFO &lt;20 亿元 或 Q4 单季毛利率 &lt;18% 或 应收增速连续两季高于营收 10pct 以上</td></tr>
+</table>
+<div class="highlight-box">
+  <strong>档位定义：</strong>S=前瞻有利且已被验证；A=前瞻有利、方向确定；B=悬置/中性但有覆盖；C=方向确定不利但未完全定价；D=风险已实质化、覆盖被突破。
+</div>
+
+<h3>投资评级（三轨：评级）</h3>
+<div class="rating-card">
+  <span class="badge rating-neutral">Neutral</span>
+  　矩阵落点：财务中（72）× 前瞻 B × 赔率中（概率加权约 +14%）
+</div>
+<div class="summary-box">
+  <strong>为什么不是更高一档：</strong>Outperform 要求前瞻 A 或更高的财务分；当前前瞻 B（现金流与周期验证未完成），财务 72 被 CFO/净利 TTM 0.49、FCF -3.34 亿与 0 分现金质量拖累。PE 13.3x 看似便宜，但 PB 2.33x 处 5 年 82% 分位、Q3 毛利率 24.72% 处历史高位，低 PE 更可能是周期高点的折价，而不是市场错误定价。<br><br>
+  <strong>上调条件：</strong>2026 年报 CFO ≥45 亿元且 Q4 单季毛利率 ≥20% → 前瞻升至 A、财务分升至 ≥78 → Outperform；或 2027Q1 光通信收入同比 ≥30% 且毛利率 ≥22%。<br><br>
+  <strong>下调条件：</strong>2026 年报 CFO &lt;20 亿元 或 Q4 单季毛利率 &lt;18% → 前瞻降至 C → Underperform；若同时应收增速高于营收 10pct 以上，进一步下调。
+</div>
+
+<h3>7.2 好公司三要素检查</h3>
+<table>
+  <tr><th>要素</th><th>判断</th><th>依据</th></tr>
+  <tr><td>① 好行业</td><td class="good">✓</td><td>AI 算力、数字中国、海风、特高压多赛道共振；光通信/海缆集中度较高，技术、认证、资质壁垒高</td></tr>
+  <tr><td>② 好公司</td><td class="neutral">△ 部分满足</td><td>ROE 17.87%、毛利率提升、全球前 3、在手订单充足；但 CFO/净利 0.14（TTM 0.49）不达标，现金转化弱</td></tr>
+  <tr><td>③ 好价格</td><td class="neutral">△ 部分满足</td><td>PE 13.3x（5 年 1.7% 分位）、2026E 约 10.6x、PEG&lt;1；但 PB 2.33x（5 年 82% 分位），Q3 盈利处高位，安全边际取决于盈利可持续性</td></tr>
+</table>
+
+<h3>7.3 风险评估</h3>
+<div class="danger-box">
+  ☐ 价值陷阱（低PE+低增长+高负债）→ <strong>未命中</strong>：营收 +29.72%、归母 +159.42%，负债率 51.73% 可控；但低 PE 依赖高增长延续<br>
+  ☐ 周期陷阱（低PE+周期顶点）→ <strong>需警惕（部分命中）</strong>：PE TTM 13.3x 低位，但 Q3 毛利率 24.72%、净利率 13.62% 为历史高位，PB 2.33x 处 5 年 82% 分位，光通信景气可能处高位<br>
+  ☐ 烧钱陷阱（高PE+高增速+负现金流）→ <strong>未命中</strong>：PE 不高、利润高增；但 9M FCF -17.89 亿、应收/存货占用大，需防「高增长低现金」陷阱
+</div>
+
+<h4>管理层与治理风险</h4>
+<table>
+  <tr><th>事项</th><th>判断</th><th>依据</th></tr>
+  <tr><td>管理层能力与履历</td><td class="good">好</td><td>董事长崔巍（实控人之一）、总经理张建峰；公司为全球光纤通信/海缆前 3，2026 年 AI 光通信抓住景气窗口</td></tr>
+  <tr><td>股权结构与利益一致性</td><td class="good">强</td><td>亨通集团 24.10% + 崔根良 3.86% = 27.96%，实控人崔根良、崔巍；2026 年推员工持股计划与限制性股票激励</td></tr>
+  <tr><td>关联交易/暴雷历史</td><td class="neutral">有但可控</td><td>与亨通财务有限公司签金融服务框架协议、2027 年度日常关联交易；未发现重大处罚或诉讼暴雷，需关注集团财务公司资金往来</td></tr>
+  <tr><td>资本配置记录</td><td class="neutral">合理偏扩张</td><td>连续分红（2025 分红率 25.1%）、回购 1–2 亿元、控股股东拟增持 4–6 亿元；同时拟定增 ≤66.36 亿元投向光纤/CPO/AI 光互联/海缆，摊薄与产能消化需跟踪</td></tr>
+  <tr><td>管理层增减持记录</td><td class="good">增持（正面）</td><td>控股股东 2026-11-05 公告拟增持 4–6 亿元，11-20 首次增持 55 万股（2,013.21 万元），且承诺期间不减持；公司回购截至 12/24 已 213 万股、8,237.94 万元</td></tr>
+  <tr><td>CEO 交接/关键人员变动</td><td class="good">无风险</td><td>崔巍接任董事长，核心管理层稳定；2024 限制性股票激励与 2026 员工持股计划绑定团队</td></tr>
+  <tr><td>股权质押</td><td class="neutral">需关注</td><td>2026-12-19 公告控股股东部分股权质押及解除质押，具体质押比例数据待补充</td></tr>
+</table>
+
+<h4>盈利可持续性</h4>
+<table>
+  <tr><th>维度</th><th>判断</th><th>依据</th></tr>
+  <tr><td>增长靠量还是靠价？</td><td class="neutral">量价齐升（混合）</td><td>2026 前三季公司口径「光通信业务大幅增长」，AI 数据中心需求带动光纤光缆量价齐升；智能电网/能源传输材料稳步增长</td></tr>
+  <tr><td>涨价能否持续？</td><td class="neutral">需观察</td><td>AI 高端光纤供需偏紧，但 66.36 亿元定增扩产（光纤/CPO/AI 光互联）与行业扩产可能缓解短缺；Q3 毛利率 24.72% 能否守住 20% 是关键</td></tr>
+  <tr><td>非经常性利润占比</td><td class="good">低</td><td>2026 前三季非经常性损益占归母仅 0.2%；FY2025 为 4.3%</td></tr>
+  <tr><td>大客户/大项目集中度</td><td class="neutral">集中</td><td>运营商集采、电网/海风项目、海外 PEACE 跨洋海缆；前 5 大客户占比数据待补充</td></tr>
+  <tr><td>政策/监管依赖度</td><td class="neutral">中</td><td>受益新基建、双碳、数字中国、海洋经济；海外业务面临贸易/关税与汇率风险，财务费用 9M 4.53 亿（+155.75%）</td></tr>
+</table>
+
+<h4>关键变量敏感性</h4>
+<table>
+  <tr><th>变量</th><th>乐观</th><th>中性</th><th>悲观</th></tr>
+  <tr><td>光通信毛利率 / 价格</td><td>≥25% 延续 → 2027E EPS ≥4.3 元</td><td>18–20% → 2027E EPS 约 3.4 元</td><td>&lt;15% → 2027E EPS 约 2.4 元</td></tr>
+  <tr><td>铜价与原材料</td><td>铜价平稳 → 铜导体毛利稳定</td><td>±10% → 毛利与营运资金小幅波动</td><td>大幅上涨 → 占用资金、毛利率承压</td></tr>
+  <tr><td>海洋订单交付</td><td>海缆/敷设船加速 → EPS +10% 左右</td><td>在手订单正常交付</td><td>海风延期/项目推迟 → EPS -5%~-8%</td></tr>
+  <tr><td>定增摊薄与财务费用</td><td>募资顺利、AI 项目快速放量</td><td>摊薄约 6–7%，财务费用可控</td><td>摊薄放大 + 利率/汇率波动 → EPS 再降 3–5%</td></tr>
+</table>
+
+<h3>7.4 前景展望</h3>
+<div class="summary-box">
+  <strong>正向驱动：</strong><br>
+  1. AI 算力光通信量价齐升 — 2026 前三季归母 +159.42%，Q3 单季 +299.10%，光通信高附加值产品占比提升；<br>
+  2. 海洋与能源互联订单 — 能源互联在手订单 &gt;240 亿元、海洋通信 &gt;60 亿元、PEACE 跨洋海缆 &gt;3 亿美元；<br>
+  3. 全球前三地位与多元基本盘 — 智能电网 2025 收入 247.96 亿（37.1%）、铜导体 200.84 亿（30.0%），平滑单一业务波动；<br>
+  4. 股东回报 — 控股股东拟增持 4–6 亿元、公司回购 1–2 亿元，PE(TTM) 13.3x、2026E 约 10.6x。<br><br>
+  <strong>负向拖累：</strong><br>
+  1. 现金流与营运资本 — 9M CFO 8.41 亿 vs 归母 61.63 亿，应收 +30.8%、存货 +28.1%，FCF -17.89 亿；<br>
+  2. 毛利率高点回落 — Q3 24.72% 为历史高位，若光纤价格/产品结构回落，盈利弹性将逆转；<br>
+  3. 扩产与供给 — 66.36 亿元定增投向光纤/CPO/AI 光互联/海缆，行业扩产可能在未来两年压低价格；<br>
+  4. 高波动与摊薄 — 股价 52 周 124.89→34.87 元，股东户数较 3 月末 +186%，定增最多发行 7.40 亿股（≤30%）。
+</div>
+
+<h4>三情景简表</h4>
+<table>
+  <tr><th>情景</th><th>假设条件</th><th>EPS 预估</th><th>PE 区间</th><th>预期回报</th></tr>
+  <tr><td class="good">乐观（20%）</td><td>AI 光通信高景气延续，毛利率维持 22% 以上，海洋订单加速</td><td>4.30 元（2027E）</td><td>14x</td><td class="good">+72.6%</td></tr>
+  <tr><td class="neutral">中性（50%）</td><td>光通信增速放缓但盈利维持，毛利率向 18–20% 回归</td><td>3.40 元（2027E）</td><td>12x</td><td class="good">+17.0%</td></tr>
+  <tr><td class="bad">悲观（30%）</td><td>行业扩产/价格回落，盈利回归常态，现金流持续偏弱</td><td>2.40 元（2027E）</td><td>10x</td><td class="bad">-31.2%</td></tr>
+</table>
+<p class="note">概率加权预期总回报约 +13.7%（0.20×72.6% + 0.50×17.0% + 0.30×(-31.2%)），含股息约 +14.5%，对应赔率「中」。中性 EPS 3.40 元低于券商预测中值 2027E 约 4.25 元（区间 3.71–4.74），以反映毛利率回归常态的审慎假设。</p>
+
+<h3>7.5 资金面信号</h3>
+<table>
+  <tr><th>维度</th><th>信号</th><th>解读</th></tr>
+  <tr><td>北向资金持股变动</td><td class="neutral">先增后减</td><td>香港中央结算 2026-09-30 持 5,040.55 万股（2.05%，Q3 +219.48 万股）；11-04 降至 4,620.09 万股（1.87%，-420.46 万股）</td></tr>
+  <tr><td>机构持仓变动</td><td class="neutral">减仓</td><td>2026-09-30 共 82 家机构持流通股 34.91%（基金 78 家持 6.92%）；11-04 国泰通信设备 ETF -285.26 万股、华夏电网设备 ETF -294.23 万股，富国创新科技 +99.99 万股</td></tr>
+  <tr><td>融资余额变动</td><td>数据待补充</td><td>公开接口未取到，需在交易软件核对；股价高波动期杠杆资金可能放大波动</td></tr>
+  <tr><td>大股东增减持</td><td class="good">增持（正面）</td><td>控股股东亨通集团 11-05 公告拟增持 4–6 亿元（12 个月内），11-20 首次增持 55 万股（2,013.21 万元），持股升至 24.10%</td></tr>
+  <tr><td>股份回购</td><td class="good">回购（正面但规模有限）</td><td>11-04 方案 1–2 亿元（价格上限 84.05 元，用于员工持股/激励）；截至 12-24 累计回购 213 万股（0.09%）、8,237.94 万元，价格 34.96–42.88 元</td></tr>
+  <tr><td>大宗交易</td><td class="neutral">平价/折价</td><td>2026-12-11 机构专用对机构专用 38.60 元成交 1,351 万元、溢价 0%；7 月多笔折价/平价成交</td></tr>
+  <tr><td>股东户数</td><td class="bad">分散</td><td>2026-09-30 63.66 万户，较 6-30 的 59.06 万户 +7.79%，较 3-31 的 22.23 万户 +186%，筹码显著散户化</td></tr>
+</table>
+<div class="summary-box">
+  <strong>资金面判断：</strong>资金面分歧偏弱——机构与北向在 9 月末后转为减持，股东户数大幅上升、筹码分散；但控股股东拟增持 4–6 亿元（已首次增持 2,013 万元）与公司回购 1–2 亿元形成产业资本托底。整体是「产业资本托底 vs 交易筹码分散」的拉锯，尚不构成趋势性增量资金。
+</div>
+
+<h3>7.6 讨论问题</h3>
+<div class="summary-box">
+  <strong>讨论问题（阅读后可以聊这些）：</strong><br>
+  1. 这笔生意你看懂了吗？一句话说清这家公司怎么赚钱？—— 卖光纤光缆/海缆给运营商、电网和海外项目，靠全球前 3 的规模与技术赚制造利润，2026 年 AI 数据中心高端光纤量价齐升是利润爆发主因。<br>
+  2. 你最大的担忧是什么？哪个数据让你睡不着？—— 9M 归母 61.63 亿但 CFO 仅 8.41 亿（CFO/净利 0.14），应收 +30.8%、存货 +28.1%；Q3 毛利率 24.72% 是历史高位，能持续吗？<br>
+  3. 如果现在买入，期待的回报来源是什么？—— 中性情景 40.8 元（+17%）来自 2027E EPS 3.40 元 × 12x 的修复；需看到现金流回补与毛利率守住 20%，否则低 PE 可能只是周期折价。<br>
+  4. 什么情况下你会坚决卖出？—— 2026 年报 CFO &lt;20 亿元、Q4 单季毛利率 &lt;18%、应收增速连续两季高于营收 10pct 以上，或 2027Q1 光通信收入同比转负。
+</div>
+
+</div></div>
+
+<div class="footer">
+  免责声明：本报告仅为个人学习分析，不构成任何投资建议。<br>
+  数据来源：公司 2025 年年度报告、2026 年第三季度报告、2026-12-24 行情、券商研报（华龙证券/开源证券/群益证券等）、公司回购/增持/定增公告。
+</div>
+
+</div>
+
+<script>
+(function() {
+  var btns = document.querySelectorAll('.tab-btn:not(.disabled)');
+  var contents = document.querySelectorAll('.tab-content');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      contents.forEach(function(c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      var tab = btn.getAttribute('data-tab');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
